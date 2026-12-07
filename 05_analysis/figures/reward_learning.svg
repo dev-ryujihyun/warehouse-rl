@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="638" viewBox="0 0 1040 638" role="img" aria-labelledby="title desc">
+<title id="title">학습 중 평가: 세 주문을 모두 배송한 비율</title>
+<desc id="desc">파란 원은 마지막 배송 보상, 주황색 빈 마름모는 건당 보상이다. 두 조건의 수치를 그림 안에 함께 표시했다.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<text x="28.00" y="42.00" text-anchor="start" font-size="30" font-weight="700" fill="#24374a">학습 중 평가: 세 주문을 모두 배송한 비율</text>
+<text x="28.00" y="72.00" text-anchor="start" font-size="18" font-weight="400" fill="#24374a">full · 학습 시드 5개의 성공·시행 횟수 합산 · 실제로 측정한 세 시점</text>
+<rect x="26" y="89" width="988" height="65" rx="8" fill="#f1f5f9" stroke="#b8c5d0"/>
+<text x="45.00" y="129.00" text-anchor="start" font-size="21" font-weight="700" fill="#24374a">범례</text>
+<path d="M122 122h52" stroke="#165ba4" stroke-width="3.5" fill="none"/>
+<circle cx="148.00" cy="122.00" r="8" fill="#165ba4"/>
+<text x="185.00" y="130.00" text-anchor="start" font-size="20" font-weight="700" fill="#24374a">마지막 배송 보상 · 세 번째 배송에만 1점</text>
+<path d="M589 122h52" stroke="#a54414" stroke-width="3.5" stroke-dasharray="9 6" fill="none"/>
+<path d="M615.00 114.00l8 8 -8 8 -8 -8z" fill="white" stroke="#a54414" stroke-width="3"/>
+<text x="652.00" y="130.00" text-anchor="start" font-size="20" font-weight="700" fill="#24374a">건당 보상 · 하차마다 1/3점</text>
+<text x="28.00" y="186.00" text-anchor="start" font-size="18" font-weight="700" fill="#24374a">세로축: 세 주문을 모두 배송한 비율 (%)</text>
+<text x="182.00" y="218.00" text-anchor="middle" font-size="22" font-weight="700" fill="#24374a">Q-learning</text>
+<path d="M56.00,428.00 L316.00,428.00" fill="none" stroke="#cdd6dd"/>
+<text x="47.00" y="433.00" text-anchor="end" font-size="16" font-weight="400" fill="#24374a">0</text>
+<path d="M56.00,364.00 L316.00,364.00" fill="none" stroke="#cdd6dd"/>
+<text x="47.00" y="369.00" text-anchor="end" font-size="16" font-weight="400" fill="#24374a">20</text>
+<path d="M56.00,300.00 L316.00,300.00" fill="none" stroke="#cdd6dd"/>
+<text x="47.00" y="305.00" text-anchor="end" font-size="16" font-weight="400" fill="#24374a">40</text>
+<path d="M56.00,236.00 L316.00,236.00" fill="none" stroke="#cdd6dd"/>
+<text x="47.00" y="241.00" text-anchor="end" font-size="16" font-weight="400" fill="#24374a">60</text>
+<polyline points="81.20,428.00 182.00,428.00 308.00,420.18" stroke="#165ba4" stroke-width="3.5" fill="none"/>
+<polyline points="81.20,428.00 182.00,428.00 308.00,403.82" stroke="#a54414" stroke-width="3.5" stroke-dasharray="9 6" fill="none"/>
+<path d="M81.20 420.00l8 8 -8 8 -8 -8z" fill="white" stroke="#a54414" stroke-width="3"/>
+<path d="M182.00 420.00l8 8 -8 8 -8 -8z" fill="white" stroke="#a54414" stroke-width="3"/>
+<path d="M308.00 395.82l8 8 -8 8 -8 -8z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="81.20" cy="428.00" r="4.5" fill="#165ba4"/>
+<circle cx="182.00" cy="428.00" r="4.5" fill="#165ba4"/>
+<circle cx="308.00" cy="420.18" r="4.5" fill="#165ba4"/>
+<text x="81.20" y="457.00" text-anchor="middle" font-size="17" font-weight="700" fill="#24374a">30만</text>
+<text x="182.00" y="457.00" text-anchor="middle" font-size="17" font-weight="700" fill="#24374a">150만</text>
+<text x="308.00" y="457.00" text-anchor="middle" font-size="17" font-weight="700" fill="#24374a">300만</text>
+<circle cx="41.00" cy="486.00" r="6" fill="#165ba4"/>
+<text x="81.20" y="492.00" text-anchor="middle" font-size="17" font-weight="700" fill="#165ba4">0.00</text>
+<text x="182.00" y="492.00" text-anchor="middle" font-size="17" font-weight="700" fill="#165ba4">0.00</text>
+<text x="308.00" y="492.00" text-anchor="middle" font-size="17" font-weight="700" fill="#165ba4">2.44</text>
+<path d="M41.00 513.00l6 6 -6 6 -6 -6z" fill="white" stroke="#a54414" stroke-width="3"/>
+<text x="81.20" y="525.00" text-anchor="middle" font-size="17" font-weight="700" fill="#a54414">0.00</text>
+<text x="182.00" y="525.00" text-anchor="middle" font-size="17" font-weight="700" fill="#a54414">0.00</text>
+<text x="308.00" y="525.00" text-anchor="middle" font-size="17" font-weight="700" fill="#a54414">7.56</text>
+<text x="522.00" y="218.00" text-anchor="middle" font-size="22" font-weight="700" fill="#24374a">Expected SARSA</text>
+<path d="M396.00,428.00 L656.00,428.00" fill="none" stroke="#cdd6dd"/>
+<text x="387.00" y="433.00" text-anchor="end" font-size="16" font-weight="400" fill="#24374a">0</text>
+<path d="M396.00,364.00 L656.00,364.00" fill="none" stroke="#cdd6dd"/>
+<text x="387.00" y="369.00" text-anchor="end" font-size="16" font-weight="400" fill="#24374a">20</text>
+<path d="M396.00,300.00 L656.00,300.00" fill="none" stroke="#cdd6dd"/>
+<text x="387.00" y="305.00" text-anchor="end" font-size="16" font-weight="400" fill="#24374a">40</text>
+<path d="M396.00,236.00 L656.00,236.00" fill="none" stroke="#cdd6dd"/>
+<text x="387.00" y="241.00" text-anchor="end" font-size="16" font-weight="400" fill="#24374a">60</text>
+<polyline points="421.20,428.00 522.00,427.29 648.00,313.51" stroke="#165ba4" stroke-width="3.5" fill="none"/>
+<polyline points="421.20,428.00 522.00,428.00 648.00,380.00" stroke="#a54414" stroke-width="3.5" stroke-dasharray="9 6" fill="none"/>
+<path d="M421.20 420.00l8 8 -8 8 -8 -8z" fill="white" stroke="#a54414" stroke-width="3"/>
+<path d="M522.00 420.00l8 8 -8 8 -8 -8z" fill="white" stroke="#a54414" stroke-width="3"/>
+<path d="M648.00 372.00l8 8 -8 8 -8 -8z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="421.20" cy="428.00" r="4.5" fill="#165ba4"/>
+<circle cx="522.00" cy="427.29" r="4.5" fill="#165ba4"/>
+<circle cx="648.00" cy="313.51" r="4.5" fill="#165ba4"/>
+<text x="421.20" y="457.00" text-anchor="middle" font-size="17" font-weight="700" fill="#24374a">30만</text>
+<text x="522.00" y="457.00" text-anchor="middle" font-size="17" font-weight="700" fill="#24374a">150만</text>
+<text x="648.00" y="457.00" text-anchor="middle" font-size="17" font-weight="700" fill="#24374a">300만</text>
+<circle cx="381.00" cy="486.00" r="6" fill="#165ba4"/>
+<text x="421.20" y="492.00" text-anchor="middle" font-size="17" font-weight="700" fill="#165ba4">0.00</text>
+<text x="522.00" y="492.00" text-anchor="middle" font-size="17" font-weight="700" fill="#165ba4">0.22</text>
+<text x="648.00" y="492.00" text-anchor="middle" font-size="17" font-weight="700" fill="#165ba4">35.78</text>
+<path d="M381.00 513.00l6 6 -6 6 -6 -6z" fill="white" stroke="#a54414" stroke-width="3"/>
+<text x="421.20" y="525.00" text-anchor="middle" font-size="17" font-weight="700" fill="#a54414">0.00</text>
+<text x="522.00" y="525.00" text-anchor="middle" font-size="17" font-weight="700" fill="#a54414">0.00</text>
+<text x="648.00" y="525.00" text-anchor="middle" font-size="17" font-weight="700" fill="#a54414">15.00</text>
+<text x="862.00" y="218.00" text-anchor="middle" font-size="22" font-weight="700" fill="#24374a">Dyna-Q</text>
+<path d="M736.00,428.00 L996.00,428.00" fill="none" stroke="#cdd6dd"/>
+<text x="727.00" y="433.00" text-anchor="end" font-size="16" font-weight="400" fill="#24374a">0</text>
+<path d="M736.00,364.00 L996.00,364.00" fill="none" stroke="#cdd6dd"/>
+<text x="727.00" y="369.00" text-anchor="end" font-size="16" font-weight="400" fill="#24374a">20</text>
+<path d="M736.00,300.00 L996.00,300.00" fill="none" stroke="#cdd6dd"/>
+<text x="727.00" y="305.00" text-anchor="end" font-size="16" font-weight="400" fill="#24374a">40</text>
+<path d="M736.00,236.00 L996.00,236.00" fill="none" stroke="#cdd6dd"/>
+<text x="727.00" y="241.00" text-anchor="end" font-size="16" font-weight="400" fill="#24374a">60</text>
+<polyline points="761.20,428.00 862.00,425.16 988.00,267.64" stroke="#165ba4" stroke-width="3.5" fill="none"/>
+<polyline points="761.20,428.00 862.00,428.00 988.00,290.40" stroke="#a54414" stroke-width="3.5" stroke-dasharray="9 6" fill="none"/>
+<path d="M761.20 420.00l8 8 -8 8 -8 -8z" fill="white" stroke="#a54414" stroke-width="3"/>
+<path d="M862.00 420.00l8 8 -8 8 -8 -8z" fill="white" stroke="#a54414" stroke-width="3"/>
+<path d="M988.00 282.40l8 8 -8 8 -8 -8z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="761.20" cy="428.00" r="4.5" fill="#165ba4"/>
+<circle cx="862.00" cy="425.16" r="4.5" fill="#165ba4"/>
+<circle cx="988.00" cy="267.64" r="4.5" fill="#165ba4"/>
+<text x="761.20" y="457.00" text-anchor="middle" font-size="17" font-weight="700" fill="#24374a">30만</text>
+<text x="862.00" y="457.00" text-anchor="middle" font-size="17" font-weight="700" fill="#24374a">150만</text>
+<text x="988.00" y="457.00" text-anchor="middle" font-size="17" font-weight="700" fill="#24374a">300만</text>
+<circle cx="721.00" cy="486.00" r="6" fill="#165ba4"/>
+<text x="761.20" y="492.00" text-anchor="middle" font-size="17" font-weight="700" fill="#165ba4">0.00</text>
+<text x="862.00" y="492.00" text-anchor="middle" font-size="17" font-weight="700" fill="#165ba4">0.89</text>
+<text x="988.00" y="492.00" text-anchor="middle" font-size="17" font-weight="700" fill="#165ba4">50.11</text>
+<path d="M721.00 513.00l6 6 -6 6 -6 -6z" fill="white" stroke="#a54414" stroke-width="3"/>
+<text x="761.20" y="525.00" text-anchor="middle" font-size="17" font-weight="700" fill="#a54414">0.00</text>
+<text x="862.00" y="525.00" text-anchor="middle" font-size="17" font-weight="700" fill="#a54414">0.00</text>
+<text x="988.00" y="525.00" text-anchor="middle" font-size="17" font-weight="700" fill="#a54414">43.00</text>
+<text x="28.00" y="566.00" text-anchor="start" font-size="18" font-weight="400" fill="#24374a">가로축: 창고에서 실제로 행동한 횟수(step). 아래 두 줄은 각 시점에서 측정한 비율(%)입니다.</text>
+<text x="28.00" y="600.00" text-anchor="start" font-size="18" font-weight="400" fill="#24374a">점이 겹쳐 보일 때는 아래 수치를 비교하세요. 선 사이의 값은 측정하지 않았습니다.</text>
+</g>
+</svg>

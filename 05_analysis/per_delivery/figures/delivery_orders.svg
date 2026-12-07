@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980" role="img" aria-labelledby="title desc" font-family="sans-serif">
+<title id="title">세 주문을 모두 배송한 순서</title><desc id="desc">분모: 알고리즘별 전체 시험 에피소드(실패 포함). 시드·마감 합산. 여섯 막대의 합은 세 주문을 모두 배송한 비율.</desc>
+<rect width="1400" height="980" fill="white"/>
+<defs><pattern id="expected_sarsa-fill" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="white"/><path d="M-2,2 L2,-2 M0,10 L10,0 M8,12 L12,8" stroke="#a54414" stroke-width="3"/></pattern><pattern id="dyna_q-fill" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="white"/><circle cx="5" cy="5" r="2.5" fill="#08735a"/></pattern></defs>
+<text x="30.00" y="45.00" text-anchor="start" font-size="32" font-weight="700" fill="#24374a">세 주문을 모두 배송한 순서</text>
+<text x="30.00" y="82.00" text-anchor="start" font-size="21" font-weight="400" fill="#24374a">분모: 알고리즘별 전체 시험 에피소드(실패 포함). 시드·마감 합산. 여섯 막대의 합은 세 주문을 모두 배송한 비율.</text>
+<rect x="24" y="112" width="1352" height="110" rx="8" fill="#f3f6f9" stroke="#a7b4be"/>
+<text x="42.00" y="140.00" text-anchor="start" font-size="21" font-weight="700" fill="#24374a">범례 · 색·도형·선·무늬는 알고리즘을 뜻함 (보상 조건은 그림 상단에 표기)</text>
+<path d="M42.0,169 h64" fill="none" stroke="#165ba4" stroke-width="3.5" stroke-dasharray="none"/>
+<g fill="#165ba4" stroke="white" stroke-width="1.5"><title>Q-learning: Q-learning</title><circle cx="74.00" cy="169.00" r="8"/></g>
+<rect x="120.00" y="157.00" width="30.00" height="25.00" fill="#165ba4" stroke="#165ba4" stroke-width="2"><title>Q-learning</title></rect>
+<text x="164.00" y="177.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">Q-learning</text>
+<text x="164.00" y="206.00" text-anchor="start" font-size="19" font-weight="400" fill="#24374a">원 · 실선 · 단색 막대</text>
+<path d="M480.6666666666667,169 h64" fill="none" stroke="#a54414" stroke-width="3.5" stroke-dasharray="16 8"/>
+<g fill="#a54414" stroke="white" stroke-width="1.5"><title>Expected SARSA: Expected SARSA</title><rect x="504.67" y="161.00" width="16" height="16"/></g>
+<rect x="558.67" y="157.00" width="30.00" height="25.00" fill="url(#expected_sarsa-fill)" stroke="#a54414" stroke-width="2"><title>Expected SARSA</title></rect>
+<text x="602.67" y="177.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">Expected SARSA</text>
+<text x="602.67" y="206.00" text-anchor="start" font-size="19" font-weight="400" fill="#24374a">사각형 · 긴 파선 · 빗금 막대</text>
+<path d="M919.3333333333334,169 h64" fill="none" stroke="#08735a" stroke-width="3.5" stroke-dasharray="3 7"/>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: Dyna-Q</title><path d="M951.33,159.00 L961.33,177.00 L941.33,177.00 Z"/></g>
+<rect x="997.33" y="157.00" width="30.00" height="25.00" fill="url(#dyna_q-fill)" stroke="#08735a" stroke-width="2"><title>Dyna-Q</title></rect>
+<text x="1041.33" y="177.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">Dyna-Q</text>
+<text x="1041.33" y="206.00" text-anchor="start" font-size="19" font-weight="400" fill="#24374a">삼각형 · 점선 · 점무늬 막대</text>
+<text x="30.00" y="258.00" text-anchor="start" font-size="21" font-weight="400" fill="#24374a">full · 건당 보상 · 마감 23, 25, 27 step · 하차 순서 기준 · 같은 축 범위 적용</text>
+<g fill="#165ba4" stroke="white" stroke-width="1.5"><title>Q-learning: Q-learning</title><circle cx="40.00" cy="298.00" r="8"/></g>
+<text x="60.00" y="305.00" text-anchor="start" font-size="25" font-weight="700" fill="#165ba4">Q-learning</text>
+<text x="30.00" y="337.00" text-anchor="start" font-size="21" font-weight="400" fill="#24374a">전체 시험 4,500회</text>
+<path d="M135.00,360.00 L135.00,724.00" fill="none" stroke="#dce3e8"/>
+<text x="135.00" y="752.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">0%</text>
+<path d="M185.00,360.00 L185.00,724.00" fill="none" stroke="#dce3e8"/>
+<text x="185.00" y="752.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">5%</text>
+<path d="M235.00,360.00 L235.00,724.00" fill="none" stroke="#dce3e8"/>
+<text x="235.00" y="752.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">10%</text>
+<path d="M285.00,360.00 L285.00,724.00" fill="none" stroke="#dce3e8"/>
+<text x="285.00" y="752.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">15%</text>
+<path d="M335.00,360.00 L335.00,724.00" fill="none" stroke="#dce3e8"/>
+<text x="335.00" y="752.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">20%</text>
+<text x="30.00" y="389.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">A→B→C</text>
+<rect x="135.00" y="366.00" width="0.00" height="32.00" fill="#165ba4" stroke="#165ba4" stroke-width="2"><title>Q-learning: ABC, 0/4500 (0.000000%)</title></rect>
+<text x="350.00" y="382.00" text-anchor="start" font-size="22" font-weight="700" fill="#165ba4">0.00%</text>
+<text x="350.00" y="408.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">0회</text>
+<text x="30.00" y="453.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">A→C→B</text>
+<rect x="135.00" y="430.00" width="0.00" height="32.00" fill="#165ba4" stroke="#165ba4" stroke-width="2"><title>Q-learning: ACB, 0/4500 (0.000000%)</title></rect>
+<text x="350.00" y="446.00" text-anchor="start" font-size="22" font-weight="700" fill="#165ba4">0.00%</text>
+<text x="350.00" y="472.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">0회</text>
+<text x="30.00" y="517.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">B→A→C</text>
+<rect x="135.00" y="494.00" width="0.00" height="32.00" fill="#165ba4" stroke="#165ba4" stroke-width="2"><title>Q-learning: BAC, 0/4500 (0.000000%)</title></rect>
+<text x="350.00" y="510.00" text-anchor="start" font-size="22" font-weight="700" fill="#165ba4">0.00%</text>
+<text x="350.00" y="536.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">0회</text>
+<text x="30.00" y="581.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">B→C→A</text>
+<rect x="135.00" y="558.00" width="0.00" height="32.00" fill="#165ba4" stroke="#165ba4" stroke-width="2"><title>Q-learning: BCA, 0/4500 (0.000000%)</title></rect>
+<text x="350.00" y="574.00" text-anchor="start" font-size="22" font-weight="700" fill="#165ba4">0.00%</text>
+<text x="350.00" y="600.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">0회</text>
+<text x="30.00" y="645.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">C→A→B</text>
+<rect x="135.00" y="622.00" width="25.78" height="32.00" fill="#165ba4" stroke="#165ba4" stroke-width="2"><title>Q-learning: CAB, 116/4500 (2.577778%)</title></rect>
+<text x="350.00" y="638.00" text-anchor="start" font-size="22" font-weight="700" fill="#165ba4">2.58%</text>
+<text x="350.00" y="664.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">116회</text>
+<text x="30.00" y="709.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">C→B→A</text>
+<rect x="135.00" y="686.00" width="16.44" height="32.00" fill="#165ba4" stroke="#165ba4" stroke-width="2"><title>Q-learning: CBA, 74/4500 (1.644444%)</title></rect>
+<text x="350.00" y="702.00" text-anchor="start" font-size="22" font-weight="700" fill="#165ba4">1.64%</text>
+<text x="350.00" y="728.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">74회</text>
+<text x="245.00" y="789.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">전체 시행 대비 비율 (%) →</text>
+<path d="M30.00,808.00 L460.00,808.00" fill="none" stroke="#a7b4be"/>
+<text x="30.00" y="840.00" text-anchor="start" font-size="23" font-weight="700" fill="#165ba4">3건 완료 190회 · 4.22%</text>
+<text x="30.00" y="874.00" text-anchor="start" font-size="23" font-weight="700" fill="#24374a">실패 4,310회 · 95.78%</text>
+<text x="30.00" y="905.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">0건 배송 후 종료: 0회 (0.00%)</text>
+<text x="30.00" y="933.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">1건 배송 후 종료: 0회 (0.00%)</text>
+<text x="30.00" y="961.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">2건 배송 후 종료: 4,310회 (95.78%)</text>
+<g fill="#a54414" stroke="white" stroke-width="1.5"><title>Expected SARSA: Expected SARSA</title><rect x="492.00" y="290.00" width="16" height="16"/></g>
+<text x="520.00" y="305.00" text-anchor="start" font-size="25" font-weight="700" fill="#a54414">Expected SARSA</text>
+<text x="490.00" y="337.00" text-anchor="start" font-size="21" font-weight="400" fill="#24374a">전체 시험 4,500회</text>
+<path d="M595.00,360.00 L595.00,724.00" fill="none" stroke="#dce3e8"/>
+<text x="595.00" y="752.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">0%</text>
+<path d="M645.00,360.00 L645.00,724.00" fill="none" stroke="#dce3e8"/>
+<text x="645.00" y="752.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">5%</text>
+<path d="M695.00,360.00 L695.00,724.00" fill="none" stroke="#dce3e8"/>
+<text x="695.00" y="752.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">10%</text>
+<path d="M745.00,360.00 L745.00,724.00" fill="none" stroke="#dce3e8"/>
+<text x="745.00" y="752.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">15%</text>
+<path d="M795.00,360.00 L795.00,724.00" fill="none" stroke="#dce3e8"/>
+<text x="795.00" y="752.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">20%</text>
+<text x="490.00" y="389.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">A→B→C</text>
+<rect x="595.00" y="366.00" width="0.00" height="32.00" fill="url(#expected_sarsa-fill)" stroke="#a54414" stroke-width="2"><title>Expected SARSA: ABC, 0/4500 (0.000000%)</title></rect>
+<text x="810.00" y="382.00" text-anchor="start" font-size="22" font-weight="700" fill="#a54414">0.00%</text>
+<text x="810.00" y="408.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">0회</text>
+<text x="490.00" y="453.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">A→C→B</text>
+<rect x="595.00" y="430.00" width="0.00" height="32.00" fill="url(#expected_sarsa-fill)" stroke="#a54414" stroke-width="2"><title>Expected SARSA: ACB, 0/4500 (0.000000%)</title></rect>
+<text x="810.00" y="446.00" text-anchor="start" font-size="22" font-weight="700" fill="#a54414">0.00%</text>
+<text x="810.00" y="472.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">0회</text>
+<text x="490.00" y="517.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">B→A→C</text>
+<rect x="595.00" y="494.00" width="0.00" height="32.00" fill="url(#expected_sarsa-fill)" stroke="#a54414" stroke-width="2"><title>Expected SARSA: BAC, 0/4500 (0.000000%)</title></rect>
+<text x="810.00" y="510.00" text-anchor="start" font-size="22" font-weight="700" fill="#a54414">0.00%</text>
+<text x="810.00" y="536.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">0회</text>
+<text x="490.00" y="581.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">B→C→A</text>
+<rect x="595.00" y="558.00" width="9.78" height="32.00" fill="url(#expected_sarsa-fill)" stroke="#a54414" stroke-width="2"><title>Expected SARSA: BCA, 44/4500 (0.977778%)</title></rect>
+<text x="810.00" y="574.00" text-anchor="start" font-size="22" font-weight="700" fill="#a54414">0.98%</text>
+<text x="810.00" y="600.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">44회</text>
+<text x="490.00" y="645.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">C→A→B</text>
+<rect x="595.00" y="622.00" width="36.22" height="32.00" fill="url(#expected_sarsa-fill)" stroke="#a54414" stroke-width="2"><title>Expected SARSA: CAB, 163/4500 (3.622222%)</title></rect>
+<text x="810.00" y="638.00" text-anchor="start" font-size="22" font-weight="700" fill="#a54414">3.62%</text>
+<text x="810.00" y="664.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">163회</text>
+<text x="490.00" y="709.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">C→B→A</text>
+<rect x="595.00" y="686.00" width="116.22" height="32.00" fill="url(#expected_sarsa-fill)" stroke="#a54414" stroke-width="2"><title>Expected SARSA: CBA, 523/4500 (11.622222%)</title></rect>
+<text x="810.00" y="702.00" text-anchor="start" font-size="22" font-weight="700" fill="#a54414">11.62%</text>
+<text x="810.00" y="728.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">523회</text>
+<text x="705.00" y="789.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">전체 시행 대비 비율 (%) →</text>
+<path d="M490.00,808.00 L920.00,808.00" fill="none" stroke="#a7b4be"/>
+<text x="490.00" y="840.00" text-anchor="start" font-size="23" font-weight="700" fill="#a54414">3건 완료 730회 · 16.22%</text>
+<text x="490.00" y="874.00" text-anchor="start" font-size="23" font-weight="700" fill="#24374a">실패 3,770회 · 83.78%</text>
+<text x="490.00" y="905.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">0건 배송 후 종료: 1회 (0.02%)</text>
+<text x="490.00" y="933.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">1건 배송 후 종료: 857회 (19.04%)</text>
+<text x="490.00" y="961.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">2건 배송 후 종료: 2,912회 (64.71%)</text>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: Dyna-Q</title><path d="M960.00,288.00 L970.00,306.00 L950.00,306.00 Z"/></g>
+<text x="980.00" y="305.00" text-anchor="start" font-size="25" font-weight="700" fill="#08735a">Dyna-Q</text>
+<text x="950.00" y="337.00" text-anchor="start" font-size="21" font-weight="400" fill="#24374a">전체 시험 4,500회</text>
+<path d="M1055.00,360.00 L1055.00,724.00" fill="none" stroke="#dce3e8"/>
+<text x="1055.00" y="752.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">0%</text>
+<path d="M1105.00,360.00 L1105.00,724.00" fill="none" stroke="#dce3e8"/>
+<text x="1105.00" y="752.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">5%</text>
+<path d="M1155.00,360.00 L1155.00,724.00" fill="none" stroke="#dce3e8"/>
+<text x="1155.00" y="752.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">10%</text>
+<path d="M1205.00,360.00 L1205.00,724.00" fill="none" stroke="#dce3e8"/>
+<text x="1205.00" y="752.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">15%</text>
+<path d="M1255.00,360.00 L1255.00,724.00" fill="none" stroke="#dce3e8"/>
+<text x="1255.00" y="752.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">20%</text>
+<text x="950.00" y="389.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">A→B→C</text>
+<rect x="1055.00" y="366.00" width="2.00" height="32.00" fill="url(#dyna_q-fill)" stroke="#08735a" stroke-width="2"><title>Dyna-Q: ABC, 9/4500 (0.200000%)</title></rect>
+<text x="1270.00" y="382.00" text-anchor="start" font-size="22" font-weight="700" fill="#08735a">0.20%</text>
+<text x="1270.00" y="408.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">9회</text>
+<text x="950.00" y="453.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">A→C→B</text>
+<rect x="1055.00" y="430.00" width="7.78" height="32.00" fill="url(#dyna_q-fill)" stroke="#08735a" stroke-width="2"><title>Dyna-Q: ACB, 35/4500 (0.777778%)</title></rect>
+<text x="1270.00" y="446.00" text-anchor="start" font-size="22" font-weight="700" fill="#08735a">0.78%</text>
+<text x="1270.00" y="472.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">35회</text>
+<text x="950.00" y="517.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">B→A→C</text>
+<rect x="1055.00" y="494.00" width="48.22" height="32.00" fill="url(#dyna_q-fill)" stroke="#08735a" stroke-width="2"><title>Dyna-Q: BAC, 217/4500 (4.822222%)</title></rect>
+<text x="1270.00" y="510.00" text-anchor="start" font-size="22" font-weight="700" fill="#08735a">4.82%</text>
+<text x="1270.00" y="536.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">217회</text>
+<text x="950.00" y="581.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">B→C→A</text>
+<rect x="1055.00" y="558.00" width="107.11" height="32.00" fill="url(#dyna_q-fill)" stroke="#08735a" stroke-width="2"><title>Dyna-Q: BCA, 482/4500 (10.711111%)</title></rect>
+<text x="1270.00" y="574.00" text-anchor="start" font-size="22" font-weight="700" fill="#08735a">10.71%</text>
+<text x="1270.00" y="600.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">482회</text>
+<text x="950.00" y="645.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">C→A→B</text>
+<rect x="1055.00" y="622.00" width="93.56" height="32.00" fill="url(#dyna_q-fill)" stroke="#08735a" stroke-width="2"><title>Dyna-Q: CAB, 421/4500 (9.355556%)</title></rect>
+<text x="1270.00" y="638.00" text-anchor="start" font-size="22" font-weight="700" fill="#08735a">9.36%</text>
+<text x="1270.00" y="664.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">421회</text>
+<text x="950.00" y="709.00" text-anchor="start" font-size="22" font-weight="600" fill="#24374a">C→B→A</text>
+<rect x="1055.00" y="686.00" width="142.67" height="32.00" fill="url(#dyna_q-fill)" stroke="#08735a" stroke-width="2"><title>Dyna-Q: CBA, 642/4500 (14.266667%)</title></rect>
+<text x="1270.00" y="702.00" text-anchor="start" font-size="22" font-weight="700" fill="#08735a">14.27%</text>
+<text x="1270.00" y="728.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">642회</text>
+<text x="1165.00" y="789.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">전체 시행 대비 비율 (%) →</text>
+<path d="M950.00,808.00 L1380.00,808.00" fill="none" stroke="#a7b4be"/>
+<text x="950.00" y="840.00" text-anchor="start" font-size="23" font-weight="700" fill="#08735a">3건 완료 1,806회 · 40.13%</text>
+<text x="950.00" y="874.00" text-anchor="start" font-size="23" font-weight="700" fill="#24374a">실패 2,694회 · 59.87%</text>
+<text x="950.00" y="905.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">0건 배송 후 종료: 0회 (0.00%)</text>
+<text x="950.00" y="933.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">1건 배송 후 종료: 88회 (1.96%)</text>
+<text x="950.00" y="961.00" text-anchor="start" font-size="20" font-weight="400" fill="#24374a">2건 배송 후 종료: 2,606회 (57.91%)</text>
+</svg>

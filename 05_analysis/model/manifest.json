@@ -1,0 +1,269 @@
+{
+  "environment": "warehouse-grid-v4",
+  "format_version": 1,
+  "models": [
+    {
+      "algorithm": "q_learning",
+      "path": "model/q_learning-11.json.gz",
+      "sha256": "8e705bd95df378975b7a848552b9207c68ad747de355917307efbb115ca7d2ad",
+      "train_seed": 11
+    },
+    {
+      "algorithm": "q_learning",
+      "path": "model/q_learning-22.json.gz",
+      "sha256": "443b2fa58a38be4f99fc00f186f3b916084360ba7633f087913a79a258a75740",
+      "train_seed": 22
+    },
+    {
+      "algorithm": "q_learning",
+      "path": "model/q_learning-33.json.gz",
+      "sha256": "0ff4c2f996ddc9d0f1852f3bf2fb0d61af2fefd5a31d0229b05c3fcd8e295e3a",
+      "train_seed": 33
+    },
+    {
+      "algorithm": "q_learning",
+      "path": "model/q_learning-44.json.gz",
+      "sha256": "fc1aca7a6b81a25d12c45f202b553ae793569b669f7095ad3aef8c9727259f7f",
+      "train_seed": 44
+    },
+    {
+      "algorithm": "q_learning",
+      "path": "model/q_learning-55.json.gz",
+      "sha256": "1702af48504ef4874398b7dbc609a89140666ae9b74b12f3ab7615a0f32fcfcf",
+      "train_seed": 55
+    },
+    {
+      "algorithm": "expected_sarsa",
+      "path": "model/expected_sarsa-11.json.gz",
+      "sha256": "404c73e705422eeca15f4536bb8251e8092d39ff255ccfd9f3d17e47466cfdbd",
+      "train_seed": 11
+    },
+    {
+      "algorithm": "expected_sarsa",
+      "path": "model/expected_sarsa-22.json.gz",
+      "sha256": "78b02c4a185b94de12591a4c05413be366bea7f2a6f1d76ad260e7b95d5e2dda",
+      "train_seed": 22
+    },
+    {
+      "algorithm": "expected_sarsa",
+      "path": "model/expected_sarsa-33.json.gz",
+      "sha256": "5bd49e1311e361f109a8543d64485d63cfaa4ecf010e3c08d092655c0692e4ed",
+      "train_seed": 33
+    },
+    {
+      "algorithm": "expected_sarsa",
+      "path": "model/expected_sarsa-44.json.gz",
+      "sha256": "09bc4608c47a3bef409d14aa8c2905cbc6c047b85c111ed2ce3b76c28b729a35",
+      "train_seed": 44
+    },
+    {
+      "algorithm": "expected_sarsa",
+      "path": "model/expected_sarsa-55.json.gz",
+      "sha256": "198a0f48bb49d2f08aa4145cf7bee00719337b01196cc8d25c57008ab4a16481",
+      "train_seed": 55
+    },
+    {
+      "algorithm": "dyna_q",
+      "path": "model/dyna_q-11.json.gz",
+      "sha256": "a9193590234129a4633396562949c0082d98cea856ead1858c3448310bb90577",
+      "train_seed": 11
+    },
+    {
+      "algorithm": "dyna_q",
+      "path": "model/dyna_q-22.json.gz",
+      "sha256": "44c4715171c00d987c54c866ca8ae33168f21c957d817e7bf91a32e97f18226f",
+      "train_seed": 22
+    },
+    {
+      "algorithm": "dyna_q",
+      "path": "model/dyna_q-33.json.gz",
+      "sha256": "e89735449fd112cc4dfdb1485cbbb254036d36e2919ea0a880383b94ff9e9323",
+      "train_seed": 33
+    },
+    {
+      "algorithm": "dyna_q",
+      "path": "model/dyna_q-44.json.gz",
+      "sha256": "4f6bf1ad4958f792298559f6d9aa240e754f2f71b11a6abc539953ea2aa4ca66",
+      "train_seed": 44
+    },
+    {
+      "algorithm": "dyna_q",
+      "path": "model/dyna_q-55.json.gz",
+      "sha256": "c467dcdbf432713fb7ea13746026a9aa32a8e32a67ff5785ebbbcbaebdeb9e03",
+      "train_seed": 55
+    }
+  ],
+  "profile": "full",
+  "settings": {
+    "algorithms": [
+      "q_learning",
+      "expected_sarsa",
+      "dyna_q"
+    ],
+    "alpha": 0.15,
+    "checkpoints": [
+      300000,
+      1500000,
+      3000000
+    ],
+    "discount": 1.0,
+    "environment": {
+      "action_count": 7,
+      "actions": {
+        "EAST": 1,
+        "LOAD_A": 4,
+        "LOAD_B": 5,
+        "LOAD_C": 6,
+        "NORTH": 0,
+        "SOUTH": 2,
+        "WEST": 3
+      },
+      "all_delivered_mask": 7,
+      "cargo_codes": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "empty": 0
+      },
+      "cell_count": 100,
+      "congestion_flip_probability": 0.15,
+      "coordinates": "zero_based_row_column",
+      "delivery_bits": {
+        "A": 1,
+        "B": 2,
+        "C": 4
+      },
+      "gate_pass_probability": {
+        "busy": 0.2,
+        "other": 0.85
+      },
+      "gates": [
+        {
+          "bidirectional": true,
+          "order": "A",
+          "positions": [
+            22,
+            23
+          ]
+        },
+        {
+          "bidirectional": true,
+          "order": "B",
+          "positions": [
+            65,
+            66
+          ]
+        }
+      ],
+      "grid": [
+        "..........",
+        ".####.###.",
+        "..A...#...",
+        "..#.#.#.#.",
+        "C...D.....",
+        ".##.#.#.#.",
+        "...#..B...",
+        ".###.###..",
+        "....#..##.",
+        ".........."
+      ],
+      "height": 10,
+      "load_count": 4,
+      "locations": {
+        "A": {
+          "column": 2,
+          "position": 22,
+          "row": 2
+        },
+        "B": {
+          "column": 6,
+          "position": 66,
+          "row": 6
+        },
+        "C": {
+          "column": 0,
+          "position": 40,
+          "row": 4
+        },
+        "D": {
+          "column": 4,
+          "position": 44,
+          "row": 4
+        }
+      },
+      "mask_count": 8,
+      "movement": "in_bounds_cardinal_nonshelf_no_wait",
+      "pickup": "empty_at_D_pending_orders_only",
+      "position_index": "row*10+column",
+      "shelf": "#",
+      "transition_order": [
+        "passage_or_pickup",
+        "automatic_delivery",
+        "congestion_flip",
+        "decrement_time"
+      ],
+      "width": 10
+    },
+    "epsilon": {
+      "decay_budget_fraction": 0.7,
+      "expected_sarsa_target": "next_real_step",
+      "final": 0.05,
+      "initial": 1.0
+    },
+    "evaluation": {
+      "episode_index_start": 0,
+      "greedy_ties": "lowest_action_id",
+      "horizons": [
+        23,
+        25,
+        27
+      ],
+      "initial_congestion": "first_random_less_than_0.5_is_A",
+      "random_draws_per_step": [
+        "passage",
+        "congestion_flip"
+      ],
+      "shaping": false,
+      "test_per_horizon": 300,
+      "test_seed": "2000000+1000*horizon+episode",
+      "validation_per_horizon": 60,
+      "validation_seed": "1000000+1000*horizon+episode"
+    },
+    "initial_q": 0.0,
+    "planning": {
+      "outcome_sampling": "empirical_frequencies",
+      "pair_sampling": "uniform_observed_pairs",
+      "steps_per_real_step": 5
+    },
+    "q_index": "(((((t*100+pos)*8+mask)*4+load)*2+busy)*7+a)",
+    "q_size": 1254400,
+    "real_budget": 3000000,
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "shaping": {
+      "delivered": 0.25,
+      "loaded": 0.125,
+      "terminal": 0.0
+    },
+    "training": {
+      "behavior_seed": "10*train_seed+1",
+      "environment_seed": "10*train_seed",
+      "greedy_ties": "uniform",
+      "horizons": [
+        23,
+        25,
+        27
+      ],
+      "initial_congestion": "uniform",
+      "initial_horizon": "uniform",
+      "planning_seed": "10*train_seed+2",
+      "reward": "all_three_delivered",
+      "terminal_bootstrap": 0.0
+    }
+  }
+}

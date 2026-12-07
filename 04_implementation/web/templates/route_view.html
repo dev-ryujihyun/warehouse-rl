@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>창고 배송 · 저장 모델 경로 비교</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, -apple-system, "Noto Sans KR", sans-serif; color: #172338; background: #f3f6fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1580px; margin: auto; padding: 24px; }
+h1 { margin: 0 0 12px; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+h2 { font-size: 1.2rem; margin: 0; }
+p { line-height: 1.65; }
+.intro { max-width: 1000px; }
+.note { color: #43536a; font-size: .92rem; }
+.controls, .card { background: white; border: 1px solid #ccd5e0; border-radius: 12px; }
+.controls { padding: 18px; margin: 20px 0; }
+.filters, .playback { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; }
+.filters label { display: grid; gap: 6px; font-weight: 650; }
+select, input, button { font: inherit; }
+select, input[type=number], button { min-height: 44px; padding: 8px 12px; border: 1px solid #8795a9; border-radius: 6px; background: white; color: #172338; }
+input[type=number] { width: 130px; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { background: #eaf0f8; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid #175ac5; outline-offset: 3px; }
+.playback { position: sticky; top: 0; z-index: 1; align-items: center; margin: 12px 0; padding: 8px 12px; background: white; border: 1px solid #ccd5e0; border-radius: 8px; }
+#play { min-width: 7em; background: #175ac5; color: white; border-color: #175ac5; font-weight: 700; }
+.activity { min-height: 1.5em; margin: 8px 0 0; font-weight: 650; }
+.delivery-order { margin: 10px 0 0; padding: 9px 10px; border-radius: 6px; background: #edf3fc; font-size: 1.05rem; font-weight: 750; line-height: 1.5; }
+.card-info { padding: 0 16px 12px; }
+.slider { flex: 1 1 260px; display: grid; gap: 5px; }
+input[type=range] { width: 100%; min-height: 34px; accent-color: #175ac5; }
+#case-summary { margin-bottom: 0; }
+.legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; padding: 18px; list-style: none; font-size: 1.05rem; background: white; border: 1px solid #8795a9; border-radius: 8px; }
+.legend li { display: flex; align-items: center; gap: 12px; line-height: 1.5; }
+.legend svg { flex: 0 0 80px; width: 80px; height: 44px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 16px; }
+.card { overflow: hidden; border-top: 5px solid var(--algo-color); }
+.card-head { padding: 16px 16px 0; }
+.status { display: inline-block; margin: 12px 0 0; padding: 4px 9px; background: #eaf0f8; border: 1px solid #bdc9db; border-radius: 5px; font-weight: 700; }
+.status.success { background: #e4f4e9; border-color: #709c7a; }
+.status.timeout { background: #fff0e6; border-color: #bd8c67; }
+.stats { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; margin: 14px 0 0; font-size: .9rem; }
+.stats dt { color: #43536a; }
+.stats dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.map { width: 100%; height: auto; display: block; }
+.map text { font-family: inherit; }
+.events { border-top: 1px solid #dce3ed; padding: 14px 16px 16px; }
+.events h3 { font-size: 1rem; margin: 0 0 10px; }
+.events ol { margin: 0; padding-left: 28px; }
+.events li { padding: 3px 0 7px; line-height: 1.5; }
+.events li.future { color: #58677a; }
+.events li.current { background: #edf3fc; border-radius: 4px; }
+.event-button { padding: 5px 6px; min-height: 44px; border: 1px solid transparent; background: transparent; text-align: left; width: 100%; font-size: .88rem; line-height: 1.5; }
+.future .event-button { color: #58677a; }
+.event-detail { display: block; font-size: .8rem; }
+.freeze { min-height: 3em; margin: 12px 0 0; font-size: .85rem; color: #43536a; }
+#error { padding: 16px; background: #fff0ed; border: 1px solid #ab4431; }
+footer { margin-top: 22px; }
+@media (max-width: 1200px) { .cards { grid-template-columns: 1fr; } .card { width: 100%; max-width: 780px; margin: auto; } }
+@media (max-width: 590px) { main { padding: 14px; } .legend { grid-template-columns: 1fr; padding: 12px; } .controls { padding: 12px; } .filters { align-items: stretch; } .filters label { flex: 1 1 120px; } .filters input, .filters select { width: 100%; } .playback { position: static; gap: 8px; } .slider { flex-basis: 100%; order: -1; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>알고리즘별 배송 경로와 배송 순서</h1>
+<p class="intro">같은 학습 시드와 시험 번호를 고르면 Q-learning, Expected SARSA, Dyna-Q의 경로를 나란히 볼 수 있습니다. <span id="grid-size"></span> 창고에서 실제로 치른 최종 시험 기록입니다. 로봇이 멈춰 보여도 적재 중이거나 게이트에 막혔다면 1 step이 지납니다.</p>
+<p class="intro" id="reward-identity"></p>
+</header>
+<noscript><p id="no-script">이 오프라인 뷰어를 사용하려면 브라우저의 JavaScript를 허용해 주세요.</p></noscript>
+<section class="controls" aria-label="비교 조건과 재생 위치">
+<div class="filters">
+<label for="seed">학습 시드<select id="seed"></select></label>
+<label for="horizon">마감 (step)<select id="horizon"></select></label>
+<label for="episode">최종 시험 에피소드 번호 (0부터)<input id="episode" type="number" min="0" step="1" value="0" aria-describedby="episode-help"></label>
+</div>
+<p id="episode-help" class="note"></p>
+<p id="case-summary" class="note" aria-live="polite" aria-atomic="true"></p>
+<details id="gif-export"><summary>발표용 GIF 저장</summary>
+<p class="note">지금 보고 있는 위치와 관계없이 출발부터 마지막 행동까지 저장합니다. 먼저 끝난 로봇은 마지막 칸에 남습니다. 1배속에서는 출발 장면을 0.48초, 행동마다 0.24초, 마지막 장면을 1.2초 보여 줍니다.</p>
+<label>저장 대상 <select id="gif-target"><option value="comparison">세 알고리즘 나란히</option></select></label>
+<button type="button" id="save-gif">GIF 저장</button>
+<span id="gif-progress" role="status"></span>
+<a id="gif-file" hidden>파일 내려받기</a>
+</details>
+</section>
+<div class="playback">
+<button id="play" type="button">자동 재생</button>
+<label>속도 <select id="speed"><option value="0.5">0.5배</option><option selected value="1">1배</option><option value="2">2배</option></select></label>
+<button id="previous" type="button">이전 step</button>
+<div class="slider"><label for="step">공통 재생 위치: <output id="step-label" for="step"></output></label><input id="step" type="range" min="0" step="1" value="0"></div>
+<button id="next" type="button">다음 step</button>
+<button id="complete" type="button">전체 경로</button>
+</div>
+<details open><summary>경로 읽는 법</summary>
+<p>1배속에서는 0.24초마다 행동 하나를 넘깁니다. 지도에는 행동이 끝난 위치와 그 행동 직전의 혼잡 상태가 표시됩니다. 멈췄다가 이어 볼 수도 있습니다. 기기에서 ‘동작 줄이기’를 켰다면 자동 재생을 누를 때까지 출발 장면에 머뭅니다.</p>
+<ul class="legend" aria-label="지도 범례">
+<li><svg viewBox="0 0 80 44" aria-hidden="true"><circle cx="40" cy="22" r="18" fill="white" stroke="#165ba4" stroke-width="4"/><text x="40" y="29" text-anchor="middle" font-size="20" font-weight="700">R</text></svg><span>로봇의 현재 위치: R 표식<br>알고리즘마다 원·사각형·삼각형</span></li>
+<li><svg viewBox="0 0 80 44" aria-hidden="true"><rect x="20" y="3" width="40" height="38" fill="#edf3fc" stroke="#172338" stroke-width="2"/><text x="40" y="30" text-anchor="middle" font-size="26" font-weight="700">D</text></svg><span>D = 적재소·출발 위치<br>A/B/C = 배송지 · ✓ = 배송 완료</span></li>
+<li><svg viewBox="0 0 80 44" aria-hidden="true"><rect x="20" y="3" width="40" height="38" fill="#53647c"/><text x="40" y="30" text-anchor="middle" font-size="26" fill="white">#</text></svg><span># = 선반 (이동할 수 없는 칸)</span></li>
+<li><svg viewBox="0 0 80 44" aria-hidden="true"><path d="M12 18H68 M12 26H68" stroke="#713600" stroke-width="4"/><path d="M12 12V32 M68 12V32" stroke="#713600" stroke-width="8"/></svg><span>게이트 = 두 칸 사이의 양방향 경계<br>혼잡: 이중 막대·20% / 비혼잡: 한 줄·85%</span></li>
+<li><svg viewBox="0 0 80 44" aria-hidden="true"><path d="M6 22H66" stroke="#172338" stroke-width="5"/><path d="M60 12L74 22L60 32" fill="none" stroke="#172338" stroke-width="4"/></svg><span>화살표 = 실제 이동 · 굵은 선 = 선택 행동<br>선 색·패턴 = 알고리즘 (각 지도 범례)</span></li>
+<li><svg viewBox="0 0 80 44" aria-hidden="true"><path d="M6 22H50" stroke="#b42318" stroke-width="4" stroke-dasharray="7 5"/><path d="M54 10L74 34 M74 10L54 34" stroke="#b42318" stroke-width="5"/></svg><span>점선 + × = 통행 실패 · 제자리<br>실패해도 1 step 소모</span></li>
+</ul>
+<p class="note">게이트 A/B는 배송지 A/B 옆의 특정 경계이며, 칸 전체나 로봇을 뜻하지 않습니다. 표시한 통과 확률은 행동 직전 혼잡 상태에 따른 값입니다.</p>
+<p class="note">행은 위에서 아래로, 열은 왼쪽에서 오른쪽으로 0부터 셉니다. 같은 길을 여러 번 지났다면 선을 나란히 그립니다. 지도에는 선택 행동의 번호만 크게 표시하고, 모든 행동 번호·적재·배송 기록은 아래 목록에 보존합니다. 이 화면은 시험 한 번의 기록이지 전체 성공률이 아닙니다.</p>
+</details>
+<p id="error" role="alert" hidden></p>
+<section id="cards" class="cards" aria-label="알고리즘별 실제 경로"></section>
+<footer class="note">인터넷 연결·서버·추가 설치 없이 이 HTML 파일만으로 동작합니다. 세 주문을 일찍 모두 배송한 모델은 공통 재생 위치가 더 진행되어도 마지막 상태를 유지합니다. 혼잡 표시는 기록된 <strong>행동 직전</strong> 값이며, 마지막 행동 이후의 혼잡을 추정하지 않습니다.</footer>
+</main>
+<script type="application/json" id="route-data">__ROUTE_DATA__</script>
+<script>
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const cellSize = 80, boardLeft = 80, boardTop = 150;
+  let mapExtent;
+  let names, positions;
+  const cargoNames = ["빈차", "A 주문", "B 주문", "C 주문"];
+  let allDelivered;
+  const svgNS = "http://www.w3.org/2000/svg";
+  const routeStyles = {
+    q_learning: { color: "#165ba4", shape: "circle", dash: "", label: "원 · 실선" },
+    expected_sarsa: { color: "#a54414", shape: "square", dash: "18 10", label: "사각형 · 긴 점선" },
+    dyna_q: { color: "#08735a", shape: "triangle", dash: "2 8", label: "삼각형 · 점선" },
+  };
+  let data;
+  let cards = [];
+  let currentCase;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const stepMs = 240; // At 1×, every policy gets the same time per recorded action.
+  // Bundled into the single offline file by write_view; no CDN or installation.
+  const gifCodec = (() => {
+    const module = { exports: {} };
+    const exports = module.exports;
+    __GIF_CODEC__
+    return module.exports;
+  })();
+
+  __GIF_EXPORT__
+  let playhead = 0, frame = null, lastTime = null, elapsedMs = 0;
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+  function svgElement(tag, attributes, text) {
+    const node = document.createElementNS(svgNS, tag);
+    for (const [key, value] of Object.entries(attributes || {})) node.setAttribute(key, value);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function robotMark(algorithm, x, y, radius = 28) {
+    const style = routeStyles[algorithm.id];
+    const attributes = { fill: "white", stroke: style.color, "stroke-width": 5 };
+    const marker = style.shape === "square"
+      ? svgElement("rect", { ...attributes, x: x - radius, y: y - radius, width: radius * 2, height: radius * 2 })
+      : style.shape === "triangle"
+        ? svgElement("polygon", { ...attributes, points: `${x},${y - radius - 5} ${x + radius + 4},${y + radius} ${x - radius - 4},${y + radius}` })
+        : svgElement("circle", { ...attributes, cx: x, cy: y, r: radius });
+    const group = svgElement("g", { class: "robot" });
+    group.append(marker, svgElement("text", { x, y: y + 9, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "#172338" }, "R"));
+    return group;
+  }
+  function gateMark(x, y, horizontal, busy) {
+    const group = svgElement("g");
+    const dx = horizontal ? 29 : 0, dy = horizontal ? 0 : 29;
+    group.append(svgElement("line", { x1: x - dx, y1: y - dy, x2: x + dx, y2: y + dy, stroke: "white", "stroke-width": 17 }));
+    for (const offset of busy ? [-5, 5] : [0]) {
+      group.append(svgElement("line", { x1: x - dx + (horizontal ? 0 : offset), y1: y - dy + (horizontal ? offset : 0),
+        x2: x + dx + (horizontal ? 0 : offset), y2: y + dy + (horizontal ? offset : 0), stroke: "#713600", "stroke-width": 5 }));
+    }
+    for (const sign of [-1, 1]) group.append(svgElement("rect", {
+      x: x + sign * dx - 7, y: y + sign * dy - 7, width: 14, height: 14, fill: "#713600", stroke: "white", "stroke-width": 2,
+    }));
+    return group;
+  }
+  function drawMapLegend(map, algorithm, top, index) {
+    const style = routeStyles[algorithm.id], left = 104, right = 548;
+    const label = (value, x, y, size = 26) => map.append(svgElement("text", {
+      x, y, "font-size": size, "font-weight": 650, fill: "#172338",
+    }, value));
+    map.append(svgElement("rect", { x: 24, y: top, width: mapExtent.width - 48, height: 346, rx: 10,
+      fill: "#f3f6fa", stroke: "#8795a9", "stroke-width": 2 }));
+    label(`${algorithm.name}: ${style.label} = 알고리즘`, 48, top + 38, 28);
+    map.append(robotMark(algorithm, 64, top + 84, 22));
+    label("현재 로봇 (R)", left, top + 94);
+    map.append(svgElement("rect", { x: 489, y: top + 63, width: 42, height: 42, fill: "#edf3fc", stroke: "#172338", "stroke-width": 2 }));
+    label("D", 500, top + 94, 28);
+    label("적재소·출발", right, top + 94);
+    map.append(svgElement("rect", { x: 43, y: top + 115, width: 42, height: 42, fill: "#e4f4e9", stroke: "#172338", "stroke-width": 2 }));
+    label("A", 47, top + 142, 25);
+    label("✓", 67, top + 154, 21);
+    label("배송지 A/B/C · ✓ 완료", left, top + 144);
+    map.append(svgElement("rect", { x: 489, y: top + 115, width: 42, height: 42, fill: "#53647c" }));
+    map.append(svgElement("text", { x: 510, y: top + 146, "text-anchor": "middle", "font-size": 28, fill: "white" }, "#"));
+    label("선반 (이동 불가)", right, top + 144);
+    map.append(svgElement("path", { d: `M 40 ${top + 189} H 92`, stroke: style.color, "stroke-width": 6,
+      "stroke-dasharray": style.dash, "stroke-linecap": "round", "marker-end": `url(#arrow-${index})` }));
+    label("이동 · 굵은 선 = 선택", left, top + 198);
+    map.append(svgElement("path", { d: `M 480 ${top + 189} H 524`, stroke: "#b42318", "stroke-width": 4, "stroke-dasharray": "7 5" }));
+    label("×", 517, top + 198, 32);
+    label("통행 실패 · 제자리", right, top + 198);
+    map.append(gateMark(65, top + 244, true, true), gateMark(510, top + 244, true, false));
+    label("혼잡 게이트 · 20%", left, top + 254);
+    label("비혼잡 게이트 · 85%", right, top + 254);
+    label("경계 막대 = 양방향 게이트 · 숫자 배지 = 선택 행동 번호", 44, top + 315, 25);
+  }
+  function deliveredCount(mask) {
+    return data.grid.stations.reduce((count, _, order) => count + Number(Boolean(mask & (1 << order))), 0);
+  }
+  function delivered(mask) {
+    const orders = data.grid.stations.flatMap((_, order) => mask & (1 << order) ? [`${stationName(order)} ✓`] : []);
+    return `${orders.join(" · ") || "없음"} (${orders.length}/${data.grid.stations.length})`;
+  }
+  function deliveryOrder(trace, count) {
+    const orders = [];
+    let previousMask = 0;
+    for (let i = 0; i < count; i++) {
+      const mask = trace[i][4], added = mask & ~previousMask;
+      data.grid.stations.forEach((_, order) => {
+        if (added & (1 << order)) orders.push(stationName(order));
+      });
+      previousMask = mask;
+    }
+    return orders.join(" → ") || "없음 (아직 배송 전)";
+  }
+  function stateAt(trace, count) {
+    return count === 0 ? { pos: data.grid.depot, load: 0, mask: 0 } : { pos: trace[count - 1][2], load: trace[count - 1][3], mask: trace[count - 1][4] };
+  }
+  function pickupOrder(action) {
+    return data.grid.pickups.indexOf(action);
+  }
+  function moveTarget(pos, action) {
+    const [dr, dc] = data.grid.moves[action];
+    return pos + dr * data.grid.rows[0].length + dc;
+  }
+  function stationName(order) {
+    const pos = data.grid.stations[order], width = data.grid.rows[0].length;
+    return data.grid.rows[Math.floor(pos / width)][pos % width];
+  }
+  function actionLabel(trace, index) {
+    const [action, , destination] = trace[index];
+    const before = stateAt(trace, index).pos, order = pickupOrder(action);
+    return order >= 0 ? `${stationName(order)} 주문 적재 · ${names[data.grid.depot]}에서 제자리`
+      : `${names[before]} → ${names[moveTarget(before, action)]} ${destination === before ? "통행 실패 · 제자리" : "이동"}`;
+  }
+  function eventText(trace, index, horizon) {
+    const [, busy, , , mask] = trace[index];
+    const before = stateAt(trace, index);
+    let text = actionLabel(trace, index);
+    const added = mask & ~before.mask;
+    data.grid.stations.forEach((_, order) => {
+      if (added & (1 << order)) text += ` · ${stationName(order)}에서 자동 하차·배송 완료`;
+    });
+    if (mask === allDelivered) text += " · 3건 완료";
+    else if (index + 1 === horizon) text += " · 마감 · 미완료";
+    return { text, detail: `행동 직전 혼잡: ${busy === 0 ? "A" : "B"} 게이트 · 행동 후 적재: ${cargoNames[trace[index][3]]} · 배송 완료: ${delivered(mask)}` };
+  }
+  function createCard(algorithm, index) {
+    const root = element("article", undefined, "card");
+    root.dataset.algorithm = algorithm.id;
+    root.style.setProperty("--algo-color", routeStyles[algorithm.id].color);
+    const heading = element("div", undefined, "card-head");
+    const title = element("h2", algorithm.name);
+    title.id = `algorithm-${index}`;
+    root.setAttribute("aria-labelledby", title.id);
+    const status = element("p", undefined, "status");
+    const stats = element("dl", undefined, "stats");
+    const fields = {};
+    for (const [key, label] of [["elapsed", "경과 / 마감 (step)"], ["pos", "현재 위치"], ["cargo", "현재 적재"], ["delivered", "배송 완료"], ["busy", "혼잡 (행동 직전)"]]) {
+      fields[key] = element("dd");
+      stats.append(element("dt", label), fields[key]);
+    }
+    const freeze = element("p", undefined, "freeze");
+    const activity = element("p", undefined, "activity");
+    const order = element("p", undefined, "delivery-order");
+    heading.append(title, status, activity, order);
+    const info = element("div", undefined, "card-info");
+    info.append(stats, freeze);
+    const map = svgElement("svg", { viewBox: `0 0 ${mapExtent.width} ${mapExtent.height}`, class: "map", role: "img", "aria-labelledby": `map-title-${index} map-description-${index}` });
+    const events = element("section", undefined, "events");
+    events.append(element("h3", "번호별 행동 기록"));
+    const list = element("ol");
+    events.append(list);
+    root.append(heading, map, info, events);
+    $("cards").append(root);
+    return { algorithm, index, root, status, fields, freeze, activity, order, map, list };
+  }
+  function drawMap(card, trace, count, state, horizon) {
+    const { map, algorithm, index } = card;
+    const style = routeStyles[algorithm.id];
+    const busy = trace[Math.max(0, count - 1)][1];
+    map.replaceChildren();
+    map.append(svgElement("title", { id: `map-title-${index}` }, `${algorithm.name}: ${count} step까지의 실제 경로`));
+    map.append(svgElement("desc", { id: `map-description-${index}` }, `현재 위치 ${names[state.pos]}, 적재 ${cargoNames[state.load]}, 배송 완료 ${delivered(state.mask)}. 실제 배송 순서: ${deliveryOrder(trace, count)}. R 표식은 현재 로봇이며 ${style.label}은 알고리즘을 구분합니다. # 칸은 선반입니다. A/B 게이트 연결선은 두 칸 사이의 양방향 경계를 가리킵니다. 이중 막대인 혼잡 게이트는 통과 확률 20%, 한 줄인 비혼잡 게이트는 85%입니다. ×와 붉은 점선은 통행 실패이며 1 step을 쓰고 제자리에 머뭅니다. 지도에는 선택 행동 번호만 표시하며 모든 행동은 아래 기록에 있습니다.`));
+    map.append(svgElement("rect", { x: 0, y: 0, width: mapExtent.width, height: mapExtent.height, fill: "white" }));
+    [
+      `행동 직전: A ${busy === 0 ? "혼잡 20%" : "비혼잡 85%"} · B ${busy === 1 ? "혼잡 20%" : "비혼잡 85%"}`,
+      "게이트 A: (2,2) ↔ (2,3) · B: (6,5) ↔ (6,6)",
+      "행 ↓ · 열 → (0부터)   /   게이트는 칸이 아닌 경계",
+    ].forEach((text, i) => map.append(svgElement("text", {
+      x: mapExtent.width / 2, y: 34 + i * 34, "text-anchor": "middle",
+      "font-size": 27, "font-weight": 700, fill: "#172338",
+    }, text)));
+    const defs = svgElement("defs");
+    const marker = svgElement("marker", { id: `arrow-${index}`, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto-start-reverse" });
+    marker.append(svgElement("path", { d: "M 0 0 L 10 5 L 0 10 z", fill: style.color }));
+    const failedMarker = svgElement("marker", { id: `failed-arrow-${index}`, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 4, markerHeight: 4, orient: "auto-start-reverse" });
+    failedMarker.append(svgElement("path", { d: "M 0 0 L 10 5 L 0 10 z", fill: "#b42318" }));
+    defs.append(marker, failedMarker);
+    map.append(defs);
+    const width = data.grid.rows[0].length;
+    data.grid.rows.forEach((row, r) => {
+      map.append(svgElement("text", { x: boardLeft - 22, y: boardTop + r * cellSize + 48, "text-anchor": "middle", "font-size": 24, fill: "#172338" }, r));
+      [...row].forEach((cell, c) => {
+        const x = boardLeft + c * cellSize, y = boardTop + r * cellSize;
+        const pos = r * width + c, order = data.grid.stations.indexOf(pos);
+        const done = order >= 0 && (state.mask & (1 << order));
+        map.append(svgElement("rect", { x, y, width: cellSize, height: cellSize, fill: cell === "#" ? "#53647c" : done ? "#e4f4e9" : pos === data.grid.depot ? "#edf3fc" : "white", stroke: "#c6ceda", "stroke-width": 1 }));
+        if (cell !== ".") map.append(svgElement("text", { x: x + (cell === "#" ? 40 : 18), y: y + (cell === "#" ? 49 : 28), "text-anchor": "middle", "font-size": 30, "font-weight": 750, fill: cell === "#" ? "white" : "#172338" }, cell));
+        if (done) map.append(svgElement("text", { x: x + 61, y: y + 70, "text-anchor": "middle", "font-size": 32, "font-weight": 800, fill: "#215c35" }, "✓"));
+        if (r === 0) map.append(svgElement("text", { x: x + 40, y: boardTop - 14, "text-anchor": "middle", "font-size": 24, fill: "#172338" }, c));
+      });
+    });
+    const gateLabels = [];
+    data.grid.gates.forEach(([a, b], order) => {
+      const [ax, ay] = positions[a], [bx, by] = positions[b];
+      const x = (ax + bx) / 2, y = (ay + by) / 2;
+      const gate = gateMark(x, y, ax === bx, busy === order);
+      gate.append(svgElement("title", {}, `${stationName(order)} 양방향 게이트: ${busy === order ? "혼잡 · 20%" : "비혼잡 · 85%"}`));
+      map.append(gate);
+      // The shelf above the station-side cell keeps labels off traversable paths.
+      const labelX = positions[data.grid.stations[order]][0], labelY = y - cellSize;
+      gateLabels.push({ x, y, labelX, labelY, name: stationName(order), busy: busy === order });
+    });
+    // Reserve lanes from the complete recorded trace so old marks never shift.
+    const edgeKey = (a, b) => `${Math.min(a, b)}/${Math.max(a, b)}`;
+    const totals = new Map(), visits = new Map();
+    trace.forEach(([action], i) => {
+      if (pickupOrder(action) >= 0) return;
+      const before = stateAt(trace, i).pos, key = edgeKey(before, moveTarget(before, action));
+      totals.set(key, (totals.get(key) || 0) + 1);
+    });
+    for (let i = 0; i < count; i++) {
+      const [action, , after] = trace[i];
+      const before = stateAt(trace, i).pos;
+      if (pickupOrder(action) >= 0) continue;
+      const failed = after === before;
+      const target = moveTarget(before, action);
+      const low = Math.min(before, target), high = Math.max(before, target);
+      const key = `${low}/${high}`;
+      const visit = visits.get(key) || 0;
+      visits.set(key, visit + 1);
+      const [sx, sy] = positions[before], [tx, ty] = positions[target];
+      const [lx, ly] = positions[low], [hx, hy] = positions[high];
+      const length = Math.hypot(hx - lx, hy - ly);
+      const spacing = Math.min(16, 64 / Math.max(1, totals.get(key) - 1));
+      const lane = (visit - (totals.get(key) - 1) / 2) * spacing;
+      const ox = -(hy - ly) / length * lane, oy = (hx - lx) / length * lane;
+      const x1 = sx + (tx - sx) / length * 16 + ox, y1 = sy + (ty - sy) / length * 16 + oy;
+      const x2 = tx - (tx - sx) / length * 16 + ox, y2 = ty - (ty - sy) / length * 16 + oy;
+      const selected = i === count - 1;
+      const path = svgElement("path", { d: `M ${x1} ${y1} L ${x2} ${y2}`, fill: "none",
+        stroke: failed ? "#b42318" : style.color, "stroke-width": selected ? 7 : 3,
+        "stroke-dasharray": failed ? "7 5" : style.dash, "stroke-linecap": "round",
+        "marker-end": `url(#${failed ? "failed-arrow" : "arrow"}-${index})` });
+      path.append(svgElement("title", {}, `${i + 1} step: ${eventText(trace, i, horizon).text}`));
+      map.append(path);
+      if (failed) {
+        const fx = (x1 + x2) / 2, fy = (y1 + y2) / 2;
+        map.append(svgElement("path", { d: `M ${fx - 10} ${fy - 10} L ${fx + 10} ${fy + 10} M ${fx + 10} ${fy - 10} L ${fx - 10} ${fy + 10}`,
+          stroke: "white", "stroke-width": 8 }));
+        map.append(svgElement("path", { d: `M ${fx - 10} ${fy - 10} L ${fx + 10} ${fy + 10} M ${fx + 10} ${fy - 10} L ${fx - 10} ${fy + 10}`,
+          stroke: "#b42318", "stroke-width": 4 }));
+      }
+    }
+    gateLabels.forEach(({ x, y, labelX, labelY, name, busy: congested }) => {
+      map.append(svgElement("path", {
+        d: `M ${labelX} ${labelY + 29} L ${labelX} ${y - 43} L ${x} ${y - 31}`,
+        fill: "none", stroke: "#713600", "stroke-width": 4,
+      }));
+      map.append(svgElement("rect", { x: labelX - 36, y: labelY - 33, width: 72, height: 66,
+        rx: 4, fill: "white", stroke: "#713600", "stroke-width": 3 }));
+      map.append(svgElement("text", { x: labelX, y: labelY - 5, "text-anchor": "middle",
+        "font-size": 25, "font-weight": 750, fill: "#713600" }, `${name}문`));
+      map.append(svgElement("text", { x: labelX, y: labelY + 24, "text-anchor": "middle",
+        "font-size": 25, "font-weight": 750, fill: "#713600" }, congested ? "20%" : "85%"));
+    });
+    const [cx, cy] = positions[state.pos];
+    map.append(robotMark(algorithm, cx, cy));
+    if (count) {
+      const badgeX = cx + (cx > mapExtent.width - 130 ? -45 : 45);
+      map.append(svgElement("rect", { x: badgeX - 22, y: cy - 42, width: 44, height: 30, rx: 4, fill: "#172338", stroke: "white", "stroke-width": 2 }));
+      map.append(svgElement("text", { x: badgeX, y: cy - 19, "text-anchor": "middle", "font-size": 24, "font-weight": 750, fill: "white" }, count));
+    }
+    drawMapLegend(map, algorithm, boardTop + data.grid.rows.length * cellSize + 24, index);
+  }
+  function renderCard(card, trace, selected, horizon, rebuild) {
+    const count = Math.min(selected, trace.length);
+    const state = stateAt(trace, count);
+    const success = state.mask === allDelivered;
+    const timeout = count >= horizon && !success;
+    card.status.textContent = success ? "3건 완료" : timeout ? "마감 · 미완료" : count === 0 ? "적재소 D · 출발 준비" : "배송 진행 중";
+    card.status.className = `status${success ? " success" : timeout ? " timeout" : ""}`;
+    card.fields.elapsed.textContent = `${count} / ${horizon} step`;
+    card.fields.pos.textContent = names[state.pos];
+    card.fields.cargo.textContent = cargoNames[state.load];
+    card.fields.delivered.textContent = delivered(state.mask);
+    card.order.textContent = `실제 배송 순서: ${deliveryOrder(trace, count)}`;
+    const busyStep = count === 0 ? 0 : count - 1;
+    card.fields.busy.textContent = `${trace[busyStep][1] === 0 ? "A" : "B"} 게이트 · ${busyStep + 1}번째 행동 직전`;
+    card.freeze.textContent = success ? `${count} step에 종료했습니다. ${selected > count ? `공통 재생 위치 ${selected} step에서도 종료 상태를 유지합니다.` : "이후 행동은 없습니다."}` : timeout ? "마감까지 세 주문을 모두 배송하지 못했습니다." : "선택한 재생 위치의 실제 상태입니다. 0 step은 적재소 D에서 빈차로 출발하기 전이며, 배송한 주문은 없습니다.";
+    drawMap(card, trace, count, state, horizon);
+    const lastEvent = count ? eventText(trace, count - 1, horizon).text : "적재소 D에서 출발 준비";
+    card.activity.textContent = `${count} step · ${lastEvent}`;
+    if (rebuild) {
+      card.list.replaceChildren();
+      trace.forEach((entry, i) => {
+        const event = eventText(trace, i, horizon);
+        const item = element("li");
+        const button = element("button", event.text, "event-button");
+        button.type = "button";
+        button.setAttribute("aria-label", `재생 위치를 ${i + 1} step으로 이동: ${event.text}. ${event.detail}`);
+        button.append(element("span", event.detail, "event-detail"));
+        button.addEventListener("click", () => setStep(i + 1));
+        item.append(button);
+        card.list.append(item);
+      });
+    }
+    Array.from(card.list.children).forEach((item, i) => {
+      item.className = i + 1 > count ? "future" : i + 1 === count ? "current" : "";
+      if (i + 1 === count) item.firstChild.setAttribute("aria-current", "step");
+      else item.firstChild.removeAttribute("aria-current");
+    });
+  }
+  function render(rebuild = false) {
+    const { seed, horizon, episode } = currentCase;
+    const selected = Number($("step").value);
+    $("step-label").textContent = `${selected} / ${horizon} step${selected === horizon ? " · 전체 경로" : selected === 0 ? " · 시작 상태" : ""}`;
+    $("previous").disabled = selected === 0;
+    $("next").disabled = selected === horizon;
+    $("complete").disabled = selected === horizon;
+    $("case-summary").textContent = `${data.rewardLabel} · 프로필 ${data.profile} · 학습 시드 ${seed} · 마감 ${horizon} step · 최종 시험 에피소드 ${episode} · 시나리오 시드 ${data.scenarioSeeds[horizon][episode]} · 공통 재생 위치 ${selected} step`;
+    cards.forEach(card => renderCard(card, data.routes[`${card.algorithm.id}/${seed}/${horizon}`][episode], selected, horizon, rebuild));
+    playbackLabels();
+  }
+  function playbackLabels() {
+    const playing = frame !== null;
+    $("play").textContent = playing ? "일시정지" : playhead >= currentCase.horizon ? "다시 재생" : playhead > 0 ? "이어서 재생" : "자동 재생";
+    $("case-summary").setAttribute("aria-live", playing ? "off" : "polite");
+  }
+  function stopClock() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    lastTime = null;
+  }
+  function pause() {
+    stopClock();
+    playbackLabels();
+  }
+  function tick(now) {
+    // Only complete recorded actions change the visible state.
+    if (lastTime !== null) elapsedMs += (now - lastTime) * Number($("speed").value);
+    lastTime = now;
+    const advances = Math.floor(elapsedMs / stepMs);
+    elapsedMs -= advances * stepMs;
+    playhead = Math.min(currentCase.horizon, playhead + advances);
+    const completed = playhead;
+    if (Number($("step").value) !== completed) {
+      $("step").value = completed;
+      render();
+    }
+    if (playhead === currentCase.horizon) {
+      pause();
+      return;
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (!$("episode").reportValidity() || $("episode").value === "") return;
+    if (playhead === currentCase.horizon) setStep(0);
+    frame = requestAnimationFrame(tick);
+    playbackLabels();
+  }
+  function setStep(value) {
+    stopClock();
+    elapsedMs = 0;
+    playhead = value;
+    $("step").value = String(value);
+    render();
+  }
+  function changeCase() {
+    const episode = $("episode");
+    if (!episode.checkValidity() || episode.value === "") {
+      pause();
+      episode.reportValidity();
+      return;
+    }
+    currentCase = { seed: Number($("seed").value), horizon: Number($("horizon").value), episode: Number(episode.value) };
+    stopClock();
+    playhead = 0;
+    elapsedMs = 0;
+    $("step").max = currentCase.horizon;
+    $("step").value = 0;
+    render(true);
+  }
+  async function saveGif() {
+    if (!$("episode").reportValidity() || $("episode").value === "") return;
+    const selection = currentCase;
+    const target = $("gif-target").value, speed = Number($("speed").value);
+    const algorithms = target === "comparison" ? data.algorithms : data.algorithms.filter(a => a.id === target);
+    const filename = `${target}-seed${selection.seed}-h${selection.horizon}-ep${selection.episode}-${speed}x.gif`;
+    const button = $("save-gif"), progress = $("gif-progress"), link = $("gif-file");
+    button.disabled = true;
+    link.hidden = true;
+    progress.textContent = "GIF 생성 중…";
+    try {
+      const blob = await makeRouteGif(algorithms, selection, speed, (done, total) => {
+        progress.textContent = `GIF 생성 중 · ${Math.round(100 * done / total)}%`;
+      });
+      if (link.hasAttribute("href")) URL.revokeObjectURL(link.href);
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.textContent = `${filename} 내려받기`;
+      link.hidden = false;
+      progress.textContent = "GIF 생성 완료";
+      link.click();
+    } catch (error) {
+      progress.textContent = `GIF를 저장하지 못했습니다: ${error.message}`;
+    } finally {
+      button.disabled = false;
+    }
+  }
+  try {
+    data = JSON.parse($("route-data").textContent);
+    allDelivered = (1 << data.grid.stations.length) - 1;
+    const width = data.grid.rows[0].length;
+    mapExtent = { width: boardLeft + width * cellSize + 80,
+      height: boardTop + data.grid.rows.length * cellSize + 394 };
+    $("grid-size").textContent = `${width}×${data.grid.rows.length}`;
+    $("reward-identity").textContent = `학습 조건: ${data.rewardLabel} (${data.reward}). ${data.reward === "per_delivery" ? "상자를 내릴 때마다 1/3점을 받은" : "세 번째 상자에만 1점을 받은"} 모델의 경로입니다.`;
+    document.title = `창고 배송 · ${data.rewardLabel} · 저장 모델 경로 비교`;
+    names = data.grid.rows.flatMap((row, r) => [...row].map((cell, c) =>
+      cell === "." || cell === "#" ? `(${r},${c})` : `${cell} (${r},${c})`));
+    positions = names.map((_, pos) => [boardLeft + (pos % width + .5) * cellSize,
+      boardTop + (Math.floor(pos / width) + .5) * cellSize]);
+    for (const seed of data.seeds) $("seed").append(new Option(String(seed), String(seed)));
+    for (const horizon of data.horizons) $("horizon").append(new Option(String(horizon), String(horizon)));
+    $("horizon").value = String(Math.max(...data.horizons));
+    $("episode").max = String(data.perHorizon - 1);
+    $("episode-help").textContent = `마감별 최종 시험 에피소드 번호는 0–${data.perHorizon - 1}입니다. 조건을 바꾸면 시작 상태(0 step)에서 멈춥니다. 재생 중에도 속도를 바꾸거나 원하는 step으로 이동할 수 있습니다.`;
+    cards = data.algorithms.map(createCard);
+    for (const a of data.algorithms) $("gif-target").append(new Option(a.name, a.id));
+    $("save-gif").addEventListener("click", saveGif);
+    $("seed").addEventListener("change", changeCase);
+    $("horizon").addEventListener("change", changeCase);
+    $("episode").addEventListener("change", changeCase);
+    $("step").addEventListener("input", () => {
+      setStep(Number($("step").value));
+    });
+    $("previous").addEventListener("click", () => setStep(Math.max(0, Number($("step").value) - 1)));
+    $("next").addEventListener("click", () => setStep(Math.min(Number($("step").max), Number($("step").value) + 1)));
+    $("complete").addEventListener("click", () => setStep(Number($("step").max)));
+    $("play").addEventListener("click", () => frame === null ? play() : pause());
+    document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+    reducedMotion.addEventListener("change", () => { if (reducedMotion.matches) pause(); });
+    changeCase();
+    if (!reducedMotion.matches && !document.hidden) play();
+  } catch (error) {
+    $("error").hidden = false;
+    $("error").textContent = `경로 데이터를 표시할 수 없습니다. 생성된 HTML 파일인지 확인해 주세요. (${error.message})`;
+    document.querySelectorAll(".controls :is(input, select, button), .playback :is(input, select, button)").forEach(control => { control.disabled = true; });
+  }
+})();
+</script>
+</body>
+</html>

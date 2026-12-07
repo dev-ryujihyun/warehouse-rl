@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="881" viewBox="0 0 1040 881" role="img" aria-labelledby="title desc">
+<title id="title">보상별 세 주문을 모두 배송한 비율과 주문 배송률</title>
+<desc id="desc">파란 원은 마지막 배송 보상, 주황색 빈 마름모는 건당 보상이다. 두 조건의 수치를 그림 안에 함께 표시했다.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<text x="28.00" y="42.00" text-anchor="start" font-size="30" font-weight="700" fill="#24374a">보상별 세 주문을 모두 배송한 비율과 주문 배송률</text>
+<text x="28.00" y="72.00" text-anchor="start" font-size="18" font-weight="400" fill="#24374a">최종 시험 · full · 같은 학습 시드 5개와 같은 시험 시나리오</text>
+<rect x="26" y="89" width="988" height="65" rx="8" fill="#f1f5f9" stroke="#b8c5d0"/>
+<text x="45.00" y="129.00" text-anchor="start" font-size="21" font-weight="700" fill="#24374a">범례</text>
+<circle cx="148.00" cy="122.00" r="8" fill="#165ba4"/>
+<text x="185.00" y="130.00" text-anchor="start" font-size="20" font-weight="700" fill="#24374a">마지막 배송 보상 · 세 번째 배송에만 1점</text>
+<path d="M615.00 114.00l8 8 -8 8 -8 -8z" fill="white" stroke="#a54414" stroke-width="3"/>
+<text x="652.00" y="130.00" text-anchor="start" font-size="20" font-weight="700" fill="#24374a">건당 보상 · 하차마다 1/3점</text>
+<text x="32.00" y="235.00" text-anchor="start" font-size="18" font-weight="700" fill="#24374a">마감</text>
+<text x="118.00" y="203.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">세 주문을 모두 배송한 비율 (%)</text>
+<text x="118.00" y="235.00" text-anchor="middle" font-size="16" font-weight="400" fill="#24374a">0</text>
+<text x="240.50" y="235.00" text-anchor="middle" font-size="16" font-weight="400" fill="#24374a">50</text>
+<text x="363.00" y="235.00" text-anchor="middle" font-size="16" font-weight="400" fill="#24374a">100</text>
+<text x="458.00" y="235.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">마지막만</text>
+<text x="525.00" y="235.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">건당</text>
+<text x="581.00" y="203.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">주문 배송률 (%)</text>
+<text x="581.00" y="235.00" text-anchor="middle" font-size="16" font-weight="400" fill="#24374a">0</text>
+<text x="703.50" y="235.00" text-anchor="middle" font-size="16" font-weight="400" fill="#24374a">50</text>
+<text x="826.00" y="235.00" text-anchor="middle" font-size="16" font-weight="400" fill="#24374a">100</text>
+<text x="921.00" y="235.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">마지막만</text>
+<text x="988.00" y="235.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">건당</text>
+<rect x="26" y="250" width="988" height="30" rx="4" fill="#eaf0f4"/>
+<text x="38.00" y="273.00" text-anchor="start" font-size="20" font-weight="700" fill="#24374a">Q-learning</text>
+<path d="M118.00,286.00 L118.00,417.00" fill="none" stroke="#cdd6dd"/>
+<path d="M240.50,286.00 L240.50,417.00" fill="none" stroke="#cdd6dd"/>
+<path d="M363.00,286.00 L363.00,417.00" fill="none" stroke="#cdd6dd"/>
+<path d="M581.00,286.00 L581.00,417.00" fill="none" stroke="#cdd6dd"/>
+<path d="M703.50,286.00 L703.50,417.00" fill="none" stroke="#cdd6dd"/>
+<path d="M826.00,286.00 L826.00,417.00" fill="none" stroke="#cdd6dd"/>
+<text x="36.00" y="309.00" text-anchor="start" font-size="17" font-weight="400" fill="#24374a">23 step</text>
+<path d="M121.59,299.00 L128.45,307.00" fill="none" stroke="#566673"/>
+<path d="M128.45 300.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="121.59" cy="299.00" r="5" fill="#165ba4"/>
+<text x="458.00" y="309.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">1.47</text>
+<text x="525.00" y="309.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">4.27</text>
+<path d="M670.78,299.00 L747.82,307.00" fill="none" stroke="#566673"/>
+<path d="M747.82 300.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="670.78" cy="299.00" r="5" fill="#165ba4"/>
+<text x="921.00" y="309.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">36.64</text>
+<text x="988.00" y="309.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">68.09</text>
+<text x="36.00" y="343.00" text-anchor="start" font-size="17" font-weight="400" fill="#24374a">25 step</text>
+<path d="M122.08,333.00 L127.15,341.00" fill="none" stroke="#566673"/>
+<path d="M127.15 334.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="122.08" cy="333.00" r="5" fill="#165ba4"/>
+<text x="458.00" y="343.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">1.67</text>
+<text x="525.00" y="343.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">3.73</text>
+<path d="M671.32,333.00 L747.38,341.00" fill="none" stroke="#566673"/>
+<path d="M747.38 334.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="671.32" cy="333.00" r="5" fill="#165ba4"/>
+<text x="921.00" y="343.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">36.87</text>
+<text x="988.00" y="343.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">67.91</text>
+<text x="36.00" y="377.00" text-anchor="start" font-size="17" font-weight="400" fill="#24374a">27 step</text>
+<path d="M123.39,367.00 L129.43,375.00" fill="none" stroke="#566673"/>
+<path d="M129.43 368.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="123.39" cy="367.00" r="5" fill="#165ba4"/>
+<text x="458.00" y="377.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">2.20</text>
+<text x="525.00" y="377.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">4.67</text>
+<path d="M667.78,367.00 L748.14,375.00" fill="none" stroke="#566673"/>
+<path d="M748.14 368.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="667.78" cy="367.00" r="5" fill="#165ba4"/>
+<text x="921.00" y="377.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">35.42</text>
+<text x="988.00" y="377.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">68.22</text>
+<text x="36.00" y="411.00" text-anchor="start" font-size="17" font-weight="700" fill="#24374a">전체</text>
+<path d="M122.36,401.00 L128.34,409.00" fill="none" stroke="#566673"/>
+<path d="M128.34 402.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="122.36" cy="401.00" r="5" fill="#165ba4"/>
+<text x="458.00" y="411.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">1.78</text>
+<text x="525.00" y="411.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">4.22</text>
+<path d="M669.96,401.00 L747.78,409.00" fill="none" stroke="#566673"/>
+<path d="M747.78 402.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="669.96" cy="401.00" r="5" fill="#165ba4"/>
+<text x="921.00" y="411.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">36.31</text>
+<text x="988.00" y="411.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">68.07</text>
+<rect x="26" y="433" width="988" height="30" rx="4" fill="#eaf0f4"/>
+<text x="38.00" y="456.00" text-anchor="start" font-size="20" font-weight="700" fill="#24374a">Expected SARSA</text>
+<path d="M118.00,469.00 L118.00,600.00" fill="none" stroke="#cdd6dd"/>
+<path d="M240.50,469.00 L240.50,600.00" fill="none" stroke="#cdd6dd"/>
+<path d="M363.00,469.00 L363.00,600.00" fill="none" stroke="#cdd6dd"/>
+<path d="M581.00,469.00 L581.00,600.00" fill="none" stroke="#cdd6dd"/>
+<path d="M703.50,469.00 L703.50,600.00" fill="none" stroke="#cdd6dd"/>
+<path d="M826.00,469.00 L826.00,600.00" fill="none" stroke="#cdd6dd"/>
+<text x="36.00" y="492.00" text-anchor="start" font-size="17" font-weight="400" fill="#24374a">23 step</text>
+<path d="M126.17,482.00 L127.64,490.00" fill="none" stroke="#566673"/>
+<path d="M127.64 483.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="126.17" cy="482.00" r="5" fill="#165ba4"/>
+<text x="458.00" y="492.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">3.33</text>
+<text x="525.00" y="492.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">3.93</text>
+<path d="M687.38,482.00 L729.74,490.00" fill="none" stroke="#566673"/>
+<path d="M729.74 483.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="687.38" cy="482.00" r="5" fill="#165ba4"/>
+<text x="921.00" y="492.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">43.42</text>
+<text x="988.00" y="492.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">60.71</text>
+<text x="36.00" y="526.00" text-anchor="start" font-size="17" font-weight="400" fill="#24374a">25 step</text>
+<path d="M226.45,516.00 L171.74,524.00" fill="none" stroke="#566673"/>
+<path d="M171.74 517.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="226.45" cy="516.00" r="5" fill="#165ba4"/>
+<text x="458.00" y="526.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">44.27</text>
+<text x="525.00" y="526.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">21.93</text>
+<path d="M757.18,516.00 L747.98,524.00" fill="none" stroke="#566673"/>
+<path d="M747.98 517.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="757.18" cy="516.00" r="5" fill="#165ba4"/>
+<text x="921.00" y="526.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">71.91</text>
+<text x="988.00" y="526.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">68.16</text>
+<text x="36.00" y="560.00" text-anchor="start" font-size="17" font-weight="400" fill="#24374a">27 step</text>
+<path d="M230.86,550.00 L173.86,558.00" fill="none" stroke="#566673"/>
+<path d="M173.86 551.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="230.86" cy="550.00" r="5" fill="#165ba4"/>
+<text x="458.00" y="560.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">46.07</text>
+<text x="525.00" y="560.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">22.80</text>
+<path d="M758.54,550.00 L748.25,558.00" fill="none" stroke="#566673"/>
+<path d="M748.25 551.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="758.54" cy="550.00" r="5" fill="#165ba4"/>
+<text x="921.00" y="560.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">72.47</text>
+<text x="988.00" y="560.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">68.27</text>
+<text x="36.00" y="594.00" text-anchor="start" font-size="17" font-weight="700" fill="#24374a">전체</text>
+<path d="M194.49,584.00 L157.74,592.00" fill="none" stroke="#566673"/>
+<path d="M157.74 585.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="194.49" cy="584.00" r="5" fill="#165ba4"/>
+<text x="458.00" y="594.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">31.22</text>
+<text x="525.00" y="594.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">16.22</text>
+<path d="M734.37,584.00 L741.99,592.00" fill="none" stroke="#566673"/>
+<path d="M741.99 585.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="734.37" cy="584.00" r="5" fill="#165ba4"/>
+<text x="921.00" y="594.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">62.60</text>
+<text x="988.00" y="594.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">65.71</text>
+<rect x="26" y="616" width="988" height="30" rx="4" fill="#eaf0f4"/>
+<text x="38.00" y="639.00" text-anchor="start" font-size="20" font-weight="700" fill="#24374a">Dyna-Q</text>
+<path d="M118.00,652.00 L118.00,783.00" fill="none" stroke="#cdd6dd"/>
+<path d="M240.50,652.00 L240.50,783.00" fill="none" stroke="#cdd6dd"/>
+<path d="M363.00,652.00 L363.00,783.00" fill="none" stroke="#cdd6dd"/>
+<path d="M581.00,652.00 L581.00,783.00" fill="none" stroke="#cdd6dd"/>
+<path d="M703.50,652.00 L703.50,783.00" fill="none" stroke="#cdd6dd"/>
+<path d="M826.00,652.00 L826.00,783.00" fill="none" stroke="#cdd6dd"/>
+<text x="36.00" y="675.00" text-anchor="start" font-size="17" font-weight="400" fill="#24374a">23 step</text>
+<path d="M174.02,665.00 L164.55,673.00" fill="none" stroke="#566673"/>
+<path d="M164.55 666.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="174.02" cy="665.00" r="5" fill="#165ba4"/>
+<text x="458.00" y="675.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">22.87</text>
+<text x="525.00" y="675.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">19.00</text>
+<path d="M694.73,665.00 L757.94,673.00" fill="none" stroke="#566673"/>
+<path d="M757.94 666.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="694.73" cy="665.00" r="5" fill="#165ba4"/>
+<text x="921.00" y="675.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">46.42</text>
+<text x="988.00" y="675.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">72.22</text>
+<text x="36.00" y="709.00" text-anchor="start" font-size="17" font-weight="400" fill="#24374a">25 step</text>
+<path d="M255.69,699.00 L211.26,707.00" fill="none" stroke="#566673"/>
+<path d="M211.26 700.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="255.69" cy="699.00" r="5" fill="#165ba4"/>
+<text x="458.00" y="709.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">56.20</text>
+<text x="525.00" y="709.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">38.07</text>
+<path d="M780.76,699.00 L773.24,707.00" fill="none" stroke="#566673"/>
+<path d="M773.24 700.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="780.76" cy="699.00" r="5" fill="#165ba4"/>
+<text x="921.00" y="709.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">81.53</text>
+<text x="988.00" y="709.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">78.47</text>
+<text x="36.00" y="743.00" text-anchor="start" font-size="17" font-weight="400" fill="#24374a">27 step</text>
+<path d="M270.88,733.00 L273.17,741.00" fill="none" stroke="#566673"/>
+<path d="M273.17 734.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="270.88" cy="733.00" r="5" fill="#165ba4"/>
+<text x="458.00" y="743.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">62.40</text>
+<text x="525.00" y="743.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">63.33</text>
+<path d="M787.40,733.00 L795.35,741.00" fill="none" stroke="#566673"/>
+<path d="M795.35 734.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="787.40" cy="733.00" r="5" fill="#165ba4"/>
+<text x="921.00" y="743.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">84.24</text>
+<text x="988.00" y="743.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">87.49</text>
+<text x="36.00" y="777.00" text-anchor="start" font-size="17" font-weight="700" fill="#24374a">전체</text>
+<path d="M233.53,767.00 L216.33,775.00" fill="none" stroke="#566673"/>
+<path d="M216.33 768.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="233.53" cy="767.00" r="5" fill="#165ba4"/>
+<text x="458.00" y="777.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">47.16</text>
+<text x="525.00" y="777.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">40.13</text>
+<path d="M754.30,767.00 L775.51,775.00" fill="none" stroke="#566673"/>
+<path d="M775.51 768.00l7 7 -7 7 -7 -7z" fill="white" stroke="#a54414" stroke-width="3"/>
+<circle cx="754.30" cy="767.00" r="5" fill="#165ba4"/>
+<text x="921.00" y="777.00" text-anchor="end" font-size="18" font-weight="700" fill="#165ba4">70.73</text>
+<text x="988.00" y="777.00" text-anchor="end" font-size="18" font-weight="700" fill="#a54414">79.39</text>
+<text x="28.00" y="820.00" text-anchor="start" font-size="18" font-weight="400" fill="#24374a">점이 오른쪽에 있을수록 비율이 높습니다. 옆 숫자는 각 보상으로 학습한 모델의 시험 결과(%)입니다.</text>
+<text x="28.00" y="854.00" text-anchor="start" font-size="18" font-weight="400" fill="#24374a">왼쪽: 세 건을 마친 시험 / 전체 시험     ·     오른쪽: 배송한 주문 / 받은 주문</text>
+</g>
+</svg>

@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1300" viewBox="0 0 1600 1300" role="img" aria-labelledby="title desc" font-family="sans-serif">
+<title id="title">세 주문의 배송 순서별 이동 거리와 완료 시간</title><desc id="desc">해당 순서로 세 주문을 모두 배송한 에피소드의 평균. 학습 시드·세 마감을 합산하고 각 에피소드에 같은 가중치 적용.</desc>
+<rect width="1600" height="1300" fill="white"/>
+<defs><pattern id="expected_sarsa-fill" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="white"/><path d="M-2,2 L2,-2 M0,10 L10,0 M8,12 L12,8" stroke="#a54414" stroke-width="3"/></pattern><pattern id="dyna_q-fill" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="white"/><circle cx="5" cy="5" r="2.5" fill="#08735a"/></pattern></defs>
+<text x="30.00" y="45.00" text-anchor="start" font-size="32" font-weight="700" fill="#24374a">세 주문의 배송 순서별 이동 거리와 완료 시간</text>
+<text x="30.00" y="82.00" text-anchor="start" font-size="21" font-weight="400" fill="#24374a">해당 순서로 세 주문을 모두 배송한 에피소드의 평균. 학습 시드·세 마감을 합산하고 각 에피소드에 같은 가중치 적용.</text>
+<rect x="24" y="112" width="1552" height="110" rx="8" fill="#f3f6f9" stroke="#a7b4be"/>
+<text x="42.00" y="140.00" text-anchor="start" font-size="21" font-weight="700" fill="#24374a">범례 · 색·도형·선·무늬는 알고리즘을 뜻함 (보상 조건은 그림 상단에 표기)</text>
+<path d="M42.0,169 h64" fill="none" stroke="#165ba4" stroke-width="3.5" stroke-dasharray="none"/>
+<g fill="#165ba4" stroke="white" stroke-width="1.5"><title>Q-learning: Q-learning</title><circle cx="74.00" cy="169.00" r="8"/></g>
+<rect x="120.00" y="157.00" width="30.00" height="25.00" fill="#165ba4" stroke="#165ba4" stroke-width="2"><title>Q-learning</title></rect>
+<text x="164.00" y="177.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">Q-learning</text>
+<text x="164.00" y="206.00" text-anchor="start" font-size="19" font-weight="400" fill="#24374a">원 · 실선 · 단색 막대</text>
+<path d="M547.3333333333333,169 h64" fill="none" stroke="#a54414" stroke-width="3.5" stroke-dasharray="16 8"/>
+<g fill="#a54414" stroke="white" stroke-width="1.5"><title>Expected SARSA: Expected SARSA</title><rect x="571.33" y="161.00" width="16" height="16"/></g>
+<rect x="625.33" y="157.00" width="30.00" height="25.00" fill="url(#expected_sarsa-fill)" stroke="#a54414" stroke-width="2"><title>Expected SARSA</title></rect>
+<text x="669.33" y="177.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">Expected SARSA</text>
+<text x="669.33" y="206.00" text-anchor="start" font-size="19" font-weight="400" fill="#24374a">사각형 · 긴 파선 · 빗금 막대</text>
+<path d="M1052.6666666666665,169 h64" fill="none" stroke="#08735a" stroke-width="3.5" stroke-dasharray="3 7"/>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: Dyna-Q</title><path d="M1084.67,159.00 L1094.67,177.00 L1074.67,177.00 Z"/></g>
+<rect x="1130.67" y="157.00" width="30.00" height="25.00" fill="url(#dyna_q-fill)" stroke="#08735a" stroke-width="2"><title>Dyna-Q</title></rect>
+<text x="1174.67" y="177.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">Dyna-Q</text>
+<text x="1174.67" y="206.00" text-anchor="start" font-size="19" font-weight="400" fill="#24374a">삼각형 · 점선 · 점무늬 막대</text>
+<text x="30.00" y="258.00" text-anchor="start" font-size="21" font-weight="400" fill="#24374a">full · 건당 보상 · 마감 23, 25, 27 step · 하차 순서 기준 · 점: 평균 · n: 해당 순서로 세 건을 마친 시험 수</text>
+<rect x="20" y="333" width="1560" height="108" fill="#f3f6f9"/>
+<text x="32.00" y="394.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">A→B→C</text>
+<text x="180.00" y="359.00" text-anchor="start" font-size="21" font-weight="600" fill="#165ba4">Q-learning</text>
+<text x="180.00" y="393.00" text-anchor="start" font-size="21" font-weight="600" fill="#a54414">Expected SARSA</text>
+<text x="180.00" y="427.00" text-anchor="start" font-size="21" font-weight="600" fill="#08735a">Dyna-Q</text>
+<text x="32.00" y="514.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">A→C→B</text>
+<text x="180.00" y="479.00" text-anchor="start" font-size="21" font-weight="600" fill="#165ba4">Q-learning</text>
+<text x="180.00" y="513.00" text-anchor="start" font-size="21" font-weight="600" fill="#a54414">Expected SARSA</text>
+<text x="180.00" y="547.00" text-anchor="start" font-size="21" font-weight="600" fill="#08735a">Dyna-Q</text>
+<rect x="20" y="573" width="1560" height="108" fill="#f3f6f9"/>
+<text x="32.00" y="634.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">B→A→C</text>
+<text x="180.00" y="599.00" text-anchor="start" font-size="21" font-weight="600" fill="#165ba4">Q-learning</text>
+<text x="180.00" y="633.00" text-anchor="start" font-size="21" font-weight="600" fill="#a54414">Expected SARSA</text>
+<text x="180.00" y="667.00" text-anchor="start" font-size="21" font-weight="600" fill="#08735a">Dyna-Q</text>
+<text x="32.00" y="754.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">B→C→A</text>
+<text x="180.00" y="719.00" text-anchor="start" font-size="21" font-weight="600" fill="#165ba4">Q-learning</text>
+<text x="180.00" y="753.00" text-anchor="start" font-size="21" font-weight="600" fill="#a54414">Expected SARSA</text>
+<text x="180.00" y="787.00" text-anchor="start" font-size="21" font-weight="600" fill="#08735a">Dyna-Q</text>
+<rect x="20" y="813" width="1560" height="108" fill="#f3f6f9"/>
+<text x="32.00" y="874.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">C→A→B</text>
+<text x="180.00" y="839.00" text-anchor="start" font-size="21" font-weight="600" fill="#165ba4">Q-learning</text>
+<text x="180.00" y="873.00" text-anchor="start" font-size="21" font-weight="600" fill="#a54414">Expected SARSA</text>
+<text x="180.00" y="907.00" text-anchor="start" font-size="21" font-weight="600" fill="#08735a">Dyna-Q</text>
+<text x="32.00" y="994.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">C→B→A</text>
+<text x="180.00" y="959.00" text-anchor="start" font-size="21" font-weight="600" fill="#165ba4">Q-learning</text>
+<text x="180.00" y="993.00" text-anchor="start" font-size="21" font-weight="600" fill="#a54414">Expected SARSA</text>
+<text x="180.00" y="1027.00" text-anchor="start" font-size="21" font-weight="600" fill="#08735a">Dyna-Q</text>
+<text x="32.00" y="313.00" text-anchor="start" font-size="21" font-weight="700" fill="#24374a">배송 순서</text>
+<text x="180.00" y="313.00" text-anchor="start" font-size="21" font-weight="700" fill="#24374a">알고리즘</text>
+<text x="440.00" y="303.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">이동 거리 (격자 칸)</text>
+<text x="820.00" y="313.00" text-anchor="end" font-size="21" font-weight="700" fill="#24374a">평균</text>
+<text x="940.00" y="313.00" text-anchor="end" font-size="21" font-weight="700" fill="#24374a">표본 수 n</text>
+<path d="M440.00,332.00 L440.00,1034.00" fill="none" stroke="#d6dfe6"/>
+<text x="440.00" y="1065.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">19.00</text>
+<path d="M510.00,332.00 L510.00,1034.00" fill="none" stroke="#d6dfe6"/>
+<text x="510.00" y="1065.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">20.25</text>
+<path d="M580.00,332.00 L580.00,1034.00" fill="none" stroke="#d6dfe6"/>
+<text x="580.00" y="1065.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">21.50</text>
+<path d="M650.00,332.00 L650.00,1034.00" fill="none" stroke="#d6dfe6"/>
+<text x="650.00" y="1065.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">22.75</text>
+<path d="M720.00,332.00 L720.00,1034.00" fill="none" stroke="#d6dfe6"/>
+<text x="720.00" y="1065.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">24.00</text>
+<path d="M440.00,1034.00 L720.00,1034.00" fill="none" stroke="#758898"/>
+<text x="580.00" y="1100.00" text-anchor="middle" font-size="19" font-weight="400" fill="#24374a">평균 (격자 칸) · 오른쪽으로 증가 →</text>
+<text x="580.00" y="1129.00" text-anchor="middle" font-size="20" font-weight="400" fill="#24374a">확대 축 19.00–24.00</text>
+<text x="580.00" y="359.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">관측 없음</text>
+<text x="820.00" y="359.00" text-anchor="end" font-size="22" font-weight="400" fill="#24374a">—</text>
+<text x="940.00" y="359.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=0</text>
+<text x="580.00" y="393.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">관측 없음</text>
+<text x="820.00" y="393.00" text-anchor="end" font-size="22" font-weight="400" fill="#24374a">—</text>
+<text x="940.00" y="393.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=0</text>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: A→B→C, 평균 22.00 격자 칸, n=9</title><path d="M608.00,410.00 L618.00,428.00 L598.00,428.00 Z"/></g>
+<text x="820.00" y="427.00" text-anchor="end" font-size="22" font-weight="700" fill="#08735a">22.00</text>
+<text x="940.00" y="427.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=9</text>
+<text x="580.00" y="479.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">관측 없음</text>
+<text x="820.00" y="479.00" text-anchor="end" font-size="22" font-weight="400" fill="#24374a">—</text>
+<text x="940.00" y="479.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=0</text>
+<text x="580.00" y="513.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">관측 없음</text>
+<text x="820.00" y="513.00" text-anchor="end" font-size="22" font-weight="400" fill="#24374a">—</text>
+<text x="940.00" y="513.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=0</text>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: A→C→B, 평균 21.49 격자 칸, n=35</title><path d="M579.20,530.00 L589.20,548.00 L569.20,548.00 Z"/></g>
+<text x="820.00" y="547.00" text-anchor="end" font-size="22" font-weight="700" fill="#08735a">21.49</text>
+<text x="940.00" y="547.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=35</text>
+<text x="580.00" y="599.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">관측 없음</text>
+<text x="820.00" y="599.00" text-anchor="end" font-size="22" font-weight="400" fill="#24374a">—</text>
+<text x="940.00" y="599.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=0</text>
+<text x="580.00" y="633.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">관측 없음</text>
+<text x="820.00" y="633.00" text-anchor="end" font-size="22" font-weight="400" fill="#24374a">—</text>
+<text x="940.00" y="633.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=0</text>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: B→A→C, 평균 22.63 격자 칸, n=217</title><path d="M643.10,650.00 L653.10,668.00 L633.10,668.00 Z"/></g>
+<text x="820.00" y="667.00" text-anchor="end" font-size="22" font-weight="700" fill="#08735a">22.63</text>
+<text x="940.00" y="667.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=217</text>
+<text x="580.00" y="719.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">관측 없음</text>
+<text x="820.00" y="719.00" text-anchor="end" font-size="22" font-weight="400" fill="#24374a">—</text>
+<text x="940.00" y="719.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=0</text>
+<g fill="#a54414" stroke="white" stroke-width="1.5"><title>Expected SARSA: B→C→A, 평균 20.00 격자 칸, n=44</title><rect x="488.00" y="738.00" width="16" height="16"/></g>
+<text x="820.00" y="753.00" text-anchor="end" font-size="22" font-weight="700" fill="#a54414">20.00</text>
+<text x="940.00" y="753.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=44</text>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: B→C→A, 평균 22.69 격자 칸, n=482</title><path d="M646.80,770.00 L656.80,788.00 L636.80,788.00 Z"/></g>
+<text x="820.00" y="787.00" text-anchor="end" font-size="22" font-weight="700" fill="#08735a">22.69</text>
+<text x="940.00" y="787.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=482</text>
+<g fill="#165ba4" stroke="white" stroke-width="1.5"><title>Q-learning: C→A→B, 평균 21.98 격자 칸, n=116</title><circle cx="607.03" cy="832.00" r="8"/></g>
+<text x="820.00" y="839.00" text-anchor="end" font-size="22" font-weight="700" fill="#165ba4">21.98</text>
+<text x="940.00" y="839.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=116</text>
+<g fill="#a54414" stroke="white" stroke-width="1.5"><title>Expected SARSA: C→A→B, 평균 22.72 격자 칸, n=163</title><rect x="640.54" y="858.00" width="16" height="16"/></g>
+<text x="820.00" y="873.00" text-anchor="end" font-size="22" font-weight="700" fill="#a54414">22.72</text>
+<text x="940.00" y="873.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=163</text>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: C→A→B, 평균 21.51 격자 칸, n=421</title><path d="M580.33,890.00 L590.33,908.00 L570.33,908.00 Z"/></g>
+<text x="820.00" y="907.00" text-anchor="end" font-size="22" font-weight="700" fill="#08735a">21.51</text>
+<text x="940.00" y="907.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=421</text>
+<g fill="#165ba4" stroke="white" stroke-width="1.5"><title>Q-learning: C→B→A, 평균 22.19 격자 칸, n=74</title><circle cx="618.59" cy="952.00" r="8"/></g>
+<text x="820.00" y="959.00" text-anchor="end" font-size="22" font-weight="700" fill="#165ba4">22.19</text>
+<text x="940.00" y="959.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=74</text>
+<g fill="#a54414" stroke="white" stroke-width="1.5"><title>Expected SARSA: C→B→A, 평균 22.86 격자 칸, n=523</title><rect x="647.97" y="978.00" width="16" height="16"/></g>
+<text x="820.00" y="993.00" text-anchor="end" font-size="22" font-weight="700" fill="#a54414">22.86</text>
+<text x="940.00" y="993.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=523</text>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: C→B→A, 평균 22.45 격자 칸, n=642</title><path d="M632.95,1010.00 L642.95,1028.00 L622.95,1028.00 Z"/></g>
+<text x="820.00" y="1027.00" text-anchor="end" font-size="22" font-weight="700" fill="#08735a">22.45</text>
+<text x="940.00" y="1027.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=642</text>
+<text x="1040.00" y="303.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">완료 시간 (step)</text>
+<text x="1420.00" y="313.00" text-anchor="end" font-size="21" font-weight="700" fill="#24374a">평균</text>
+<text x="1560.00" y="313.00" text-anchor="end" font-size="21" font-weight="700" fill="#24374a">표본 수 n</text>
+<path d="M1040.00,332.00 L1040.00,1034.00" fill="none" stroke="#d6dfe6"/>
+<text x="1040.00" y="1065.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">22.00</text>
+<path d="M1110.00,332.00 L1110.00,1034.00" fill="none" stroke="#d6dfe6"/>
+<text x="1110.00" y="1065.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">23.25</text>
+<path d="M1180.00,332.00 L1180.00,1034.00" fill="none" stroke="#d6dfe6"/>
+<text x="1180.00" y="1065.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">24.50</text>
+<path d="M1250.00,332.00 L1250.00,1034.00" fill="none" stroke="#d6dfe6"/>
+<text x="1250.00" y="1065.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">25.75</text>
+<path d="M1320.00,332.00 L1320.00,1034.00" fill="none" stroke="#d6dfe6"/>
+<text x="1320.00" y="1065.00" text-anchor="middle" font-size="18" font-weight="400" fill="#24374a">27.00</text>
+<path d="M1040.00,1034.00 L1320.00,1034.00" fill="none" stroke="#758898"/>
+<text x="1180.00" y="1100.00" text-anchor="middle" font-size="19" font-weight="400" fill="#24374a">평균 (step) · 오른쪽으로 증가 →</text>
+<text x="1180.00" y="1129.00" text-anchor="middle" font-size="20" font-weight="400" fill="#24374a">확대 축 22.00–27.00</text>
+<text x="1180.00" y="359.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">관측 없음</text>
+<text x="1420.00" y="359.00" text-anchor="end" font-size="22" font-weight="400" fill="#24374a">—</text>
+<text x="1560.00" y="359.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=0</text>
+<text x="1180.00" y="393.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">관측 없음</text>
+<text x="1420.00" y="393.00" text-anchor="end" font-size="22" font-weight="400" fill="#24374a">—</text>
+<text x="1560.00" y="393.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=0</text>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: A→B→C, 평균 25.00 step, n=9</title><path d="M1208.00,410.00 L1218.00,428.00 L1198.00,428.00 Z"/></g>
+<text x="1420.00" y="427.00" text-anchor="end" font-size="22" font-weight="700" fill="#08735a">25.00</text>
+<text x="1560.00" y="427.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=9</text>
+<text x="1180.00" y="479.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">관측 없음</text>
+<text x="1420.00" y="479.00" text-anchor="end" font-size="22" font-weight="400" fill="#24374a">—</text>
+<text x="1560.00" y="479.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=0</text>
+<text x="1180.00" y="513.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">관측 없음</text>
+<text x="1420.00" y="513.00" text-anchor="end" font-size="22" font-weight="400" fill="#24374a">—</text>
+<text x="1560.00" y="513.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=0</text>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: A→C→B, 평균 25.00 step, n=35</title><path d="M1208.00,530.00 L1218.00,548.00 L1198.00,548.00 Z"/></g>
+<text x="1420.00" y="547.00" text-anchor="end" font-size="22" font-weight="700" fill="#08735a">25.00</text>
+<text x="1560.00" y="547.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=35</text>
+<text x="1180.00" y="599.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">관측 없음</text>
+<text x="1420.00" y="599.00" text-anchor="end" font-size="22" font-weight="400" fill="#24374a">—</text>
+<text x="1560.00" y="599.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=0</text>
+<text x="1180.00" y="633.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">관측 없음</text>
+<text x="1420.00" y="633.00" text-anchor="end" font-size="22" font-weight="400" fill="#24374a">—</text>
+<text x="1560.00" y="633.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=0</text>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: B→A→C, 평균 25.98 step, n=217</title><path d="M1262.71,650.00 L1272.71,668.00 L1252.71,668.00 Z"/></g>
+<text x="1420.00" y="667.00" text-anchor="end" font-size="22" font-weight="700" fill="#08735a">25.98</text>
+<text x="1560.00" y="667.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=217</text>
+<text x="1180.00" y="719.00" text-anchor="middle" font-size="21" font-weight="400" fill="#24374a">관측 없음</text>
+<text x="1420.00" y="719.00" text-anchor="end" font-size="22" font-weight="400" fill="#24374a">—</text>
+<text x="1560.00" y="719.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=0</text>
+<g fill="#a54414" stroke="white" stroke-width="1.5"><title>Expected SARSA: B→C→A, 평균 23.00 step, n=44</title><rect x="1088.00" y="738.00" width="16" height="16"/></g>
+<text x="1420.00" y="753.00" text-anchor="end" font-size="22" font-weight="700" fill="#a54414">23.00</text>
+<text x="1560.00" y="753.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=44</text>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: B→C→A, 평균 26.11 step, n=482</title><path d="M1270.27,770.00 L1280.27,788.00 L1260.27,788.00 Z"/></g>
+<text x="1420.00" y="787.00" text-anchor="end" font-size="22" font-weight="700" fill="#08735a">26.11</text>
+<text x="1560.00" y="787.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=482</text>
+<g fill="#165ba4" stroke="white" stroke-width="1.5"><title>Q-learning: C→A→B, 평균 24.98 step, n=116</title><circle cx="1207.03" cy="832.00" r="8"/></g>
+<text x="1420.00" y="839.00" text-anchor="end" font-size="22" font-weight="700" fill="#165ba4">24.98</text>
+<text x="1560.00" y="839.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=116</text>
+<g fill="#a54414" stroke="white" stroke-width="1.5"><title>Expected SARSA: C→A→B, 평균 25.85 step, n=163</title><rect x="1247.41" y="858.00" width="16" height="16"/></g>
+<text x="1420.00" y="873.00" text-anchor="end" font-size="22" font-weight="700" fill="#a54414">25.85</text>
+<text x="1560.00" y="873.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=163</text>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: C→A→B, 평균 24.89 step, n=421</title><path d="M1201.75,890.00 L1211.75,908.00 L1191.75,908.00 Z"/></g>
+<text x="1420.00" y="907.00" text-anchor="end" font-size="22" font-weight="700" fill="#08735a">24.89</text>
+<text x="1560.00" y="907.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=421</text>
+<g fill="#165ba4" stroke="white" stroke-width="1.5"><title>Q-learning: C→B→A, 평균 25.19 step, n=74</title><circle cx="1218.59" cy="952.00" r="8"/></g>
+<text x="1420.00" y="959.00" text-anchor="end" font-size="22" font-weight="700" fill="#165ba4">25.19</text>
+<text x="1560.00" y="959.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=74</text>
+<g fill="#a54414" stroke="white" stroke-width="1.5"><title>Expected SARSA: C→B→A, 평균 25.99 step, n=523</title><rect x="1255.25" y="978.00" width="16" height="16"/></g>
+<text x="1420.00" y="993.00" text-anchor="end" font-size="22" font-weight="700" fill="#a54414">25.99</text>
+<text x="1560.00" y="993.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=523</text>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: C→B→A, 평균 25.73 step, n=642</title><path d="M1249.00,1010.00 L1259.00,1028.00 L1239.00,1028.00 Z"/></g>
+<text x="1420.00" y="1027.00" text-anchor="end" font-size="22" font-weight="700" fill="#08735a">25.73</text>
+<text x="1560.00" y="1027.00" text-anchor="end" font-size="21" font-weight="400" fill="#24374a">n=642</text>
+<path d="M28.00,1150.00 L1572.00,1150.00" fill="none" stroke="#a7b4be"/>
+<text x="28.00" y="1180.00" text-anchor="start" font-size="21" font-weight="400" fill="#24374a">거리: 적재소 D에서 출발해 세 번째로 하차할 때까지 실제 이동한 칸 수. 복귀·재방문 포함, 적재·통과 실패는 0칸.</text>
+<text x="28.00" y="1214.00" text-anchor="start" font-size="21" font-weight="400" fill="#24374a">시간: 시작부터 세 번째 하차까지 사용한 step 수. 적재·통과 실패 포함, 실제 초 단위 시간과는 다름.</text>
+<text x="28.00" y="1248.00" text-anchor="start" font-size="21" font-weight="400" fill="#24374a">배송 순서는 정책이 선택한 결과이므로 순서별 차이는 인과 효과가 아님. 세 주문을 모두 배송한 비율과 순서별 횟수도 함께 볼 것.</text>
+<text x="28.00" y="1282.00" text-anchor="start" font-size="21" font-weight="400" fill="#24374a">두 그래프의 n은 세 건을 마친 동일한 시험의 수. 관측이 없으면 점 없이 —와 n=0으로 표시하며 평균을 0으로 대체하지 않음.</text>
+</svg>

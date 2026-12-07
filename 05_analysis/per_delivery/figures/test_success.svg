@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850" role="img" aria-labelledby="title desc" font-family="sans-serif">
+<title id="title">최종 시험 · 마감별 세 주문을 모두 배송한 비율</title><desc id="desc">full · 건당 보상 · 학습 시드 5개 평균 · 시험 300회/마감/시드, 전체 900회/시드</desc>
+<rect width="1400" height="850" fill="white"/>
+<defs><pattern id="expected_sarsa-fill" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="white"/><path d="M-2,2 L2,-2 M0,10 L10,0 M8,12 L12,8" stroke="#a54414" stroke-width="3"/></pattern><pattern id="dyna_q-fill" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="white"/><circle cx="5" cy="5" r="2.5" fill="#08735a"/></pattern></defs>
+<text x="30.00" y="45.00" text-anchor="start" font-size="32" font-weight="700" fill="#24374a">최종 시험 · 마감별 세 주문을 모두 배송한 비율</text>
+<text x="30.00" y="82.00" text-anchor="start" font-size="21" font-weight="400" fill="#24374a">full · 건당 보상 · 학습 시드 5개 평균 · 시험 300회/마감/시드, 전체 900회/시드</text>
+<rect x="24" y="112" width="1352" height="110" rx="8" fill="#f3f6f9" stroke="#a7b4be"/>
+<text x="42.00" y="140.00" text-anchor="start" font-size="21" font-weight="700" fill="#24374a">범례 · 색·도형·선·무늬는 알고리즘을 뜻함 (보상 조건은 그림 상단에 표기)</text>
+<path d="M42.0,169 h64" fill="none" stroke="#165ba4" stroke-width="3.5" stroke-dasharray="none"/>
+<g fill="#165ba4" stroke="white" stroke-width="1.5"><title>Q-learning: Q-learning</title><circle cx="74.00" cy="169.00" r="8"/></g>
+<rect x="120.00" y="157.00" width="30.00" height="25.00" fill="#165ba4" stroke="#165ba4" stroke-width="2"><title>Q-learning</title></rect>
+<text x="164.00" y="177.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">Q-learning</text>
+<text x="164.00" y="206.00" text-anchor="start" font-size="19" font-weight="400" fill="#24374a">원 · 실선 · 단색 막대</text>
+<path d="M480.6666666666667,169 h64" fill="none" stroke="#a54414" stroke-width="3.5" stroke-dasharray="16 8"/>
+<g fill="#a54414" stroke="white" stroke-width="1.5"><title>Expected SARSA: Expected SARSA</title><rect x="504.67" y="161.00" width="16" height="16"/></g>
+<rect x="558.67" y="157.00" width="30.00" height="25.00" fill="url(#expected_sarsa-fill)" stroke="#a54414" stroke-width="2"><title>Expected SARSA</title></rect>
+<text x="602.67" y="177.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">Expected SARSA</text>
+<text x="602.67" y="206.00" text-anchor="start" font-size="19" font-weight="400" fill="#24374a">사각형 · 긴 파선 · 빗금 막대</text>
+<path d="M919.3333333333334,169 h64" fill="none" stroke="#08735a" stroke-width="3.5" stroke-dasharray="3 7"/>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: Dyna-Q</title><path d="M951.33,159.00 L961.33,177.00 L941.33,177.00 Z"/></g>
+<rect x="997.33" y="157.00" width="30.00" height="25.00" fill="url(#dyna_q-fill)" stroke="#08735a" stroke-width="2"><title>Dyna-Q</title></rect>
+<text x="1041.33" y="177.00" text-anchor="start" font-size="24" font-weight="700" fill="#24374a">Dyna-Q</text>
+<text x="1041.33" y="206.00" text-anchor="start" font-size="19" font-weight="400" fill="#24374a">삼각형 · 점선 · 점무늬 막대</text>
+<text x="100.00" y="258.00" text-anchor="start" font-size="21" font-weight="700" fill="#24374a">비율 (%) · 위로 갈수록 높음</text>
+<path d="M100.00,650.00 L1330.00,650.00" fill="none" stroke="#82929e"/>
+<text x="86.00" y="657.00" text-anchor="end" font-size="20" font-weight="400" fill="#24374a">0%</text>
+<path d="M100.00,576.00 L1330.00,576.00" fill="none" stroke="#dce3e8"/>
+<text x="86.00" y="583.00" text-anchor="end" font-size="20" font-weight="400" fill="#24374a">20%</text>
+<path d="M100.00,502.00 L1330.00,502.00" fill="none" stroke="#dce3e8"/>
+<text x="86.00" y="509.00" text-anchor="end" font-size="20" font-weight="400" fill="#24374a">40%</text>
+<path d="M100.00,428.00 L1330.00,428.00" fill="none" stroke="#dce3e8"/>
+<text x="86.00" y="435.00" text-anchor="end" font-size="20" font-weight="400" fill="#24374a">60%</text>
+<path d="M100.00,354.00 L1330.00,354.00" fill="none" stroke="#dce3e8"/>
+<text x="86.00" y="361.00" text-anchor="end" font-size="20" font-weight="400" fill="#24374a">80%</text>
+<path d="M100.00,280.00 L1330.00,280.00" fill="none" stroke="#dce3e8"/>
+<text x="86.00" y="287.00" text-anchor="end" font-size="20" font-weight="400" fill="#24374a">100%</text>
+<text x="253.75" y="741.00" text-anchor="middle" font-size="23" font-weight="700" fill="#24374a">마감 23 step</text>
+<rect x="138.75" y="634.21" width="54.00" height="15.79" fill="#165ba4" stroke="#165ba4" stroke-width="2"><title>Q-learning: 4.27%</title></rect>
+<path d="M165.75,650.00 V599.43 M158.75,650.00 H172.75 M158.75,599.43 H172.75" fill="none" stroke="#165ba4" stroke-width="2.5"/>
+<g fill="#165ba4" stroke="white" stroke-width="1.5"><title>Q-learning: Q-learning: 4.27%</title><circle cx="165.75" cy="634.21" r="8"/></g>
+<text x="165.75" y="687.00" text-anchor="middle" font-size="22" font-weight="700" fill="#165ba4">4.27</text>
+<rect x="226.75" y="635.45" width="54.00" height="14.55" fill="url(#expected_sarsa-fill)" stroke="#a54414" stroke-width="2"><title>Expected SARSA: 3.93%</title></rect>
+<path d="M253.75,650.00 V595.73 M246.75,650.00 H260.75 M246.75,595.73 H260.75" fill="none" stroke="#a54414" stroke-width="2.5"/>
+<g fill="#a54414" stroke="white" stroke-width="1.5"><title>Expected SARSA: Expected SARSA: 3.93%</title><rect x="245.75" y="627.45" width="16" height="16"/></g>
+<text x="253.75" y="687.00" text-anchor="middle" font-size="22" font-weight="700" fill="#a54414">3.93</text>
+<rect x="314.75" y="579.70" width="54.00" height="70.30" fill="url(#dyna_q-fill)" stroke="#08735a" stroke-width="2"><title>Dyna-Q: 19.00%</title></rect>
+<path d="M341.75,610.53 V557.50 M334.75,610.53 H348.75 M334.75,557.50 H348.75" fill="none" stroke="#08735a" stroke-width="2.5"/>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: Dyna-Q: 19.00%</title><path d="M341.75,569.70 L351.75,587.70 L331.75,587.70 Z"/></g>
+<text x="341.75" y="687.00" text-anchor="middle" font-size="22" font-weight="700" fill="#08735a">19.00</text>
+<text x="561.25" y="741.00" text-anchor="middle" font-size="23" font-weight="700" fill="#24374a">마감 25 step</text>
+<rect x="446.25" y="636.19" width="54.00" height="13.81" fill="#165ba4" stroke="#165ba4" stroke-width="2"><title>Q-learning: 3.73%</title></rect>
+<path d="M473.25,650.00 V606.83 M466.25,650.00 H480.25 M466.25,606.83 H480.25" fill="none" stroke="#165ba4" stroke-width="2.5"/>
+<g fill="#165ba4" stroke="white" stroke-width="1.5"><title>Q-learning: Q-learning: 3.73%</title><circle cx="473.25" cy="636.19" r="8"/></g>
+<text x="473.25" y="687.00" text-anchor="middle" font-size="22" font-weight="700" fill="#165ba4">3.73</text>
+<rect x="534.25" y="568.85" width="54.00" height="81.15" fill="url(#expected_sarsa-fill)" stroke="#a54414" stroke-width="2"><title>Expected SARSA: 21.93%</title></rect>
+<path d="M561.25,633.97 V503.23 M554.25,633.97 H568.25 M554.25,503.23 H568.25" fill="none" stroke="#a54414" stroke-width="2.5"/>
+<g fill="#a54414" stroke="white" stroke-width="1.5"><title>Expected SARSA: Expected SARSA: 21.93%</title><rect x="553.25" y="560.85" width="16" height="16"/></g>
+<text x="561.25" y="687.00" text-anchor="middle" font-size="22" font-weight="700" fill="#a54414">21.93</text>
+<rect x="622.25" y="509.15" width="54.00" height="140.85" fill="url(#dyna_q-fill)" stroke="#08735a" stroke-width="2"><title>Dyna-Q: 38.07%</title></rect>
+<path d="M649.25,636.43 V432.93 M642.25,636.43 H656.25 M642.25,432.93 H656.25" fill="none" stroke="#08735a" stroke-width="2.5"/>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: Dyna-Q: 38.07%</title><path d="M649.25,499.15 L659.25,517.15 L639.25,517.15 Z"/></g>
+<text x="649.25" y="687.00" text-anchor="middle" font-size="22" font-weight="700" fill="#08735a">38.07</text>
+<text x="868.75" y="741.00" text-anchor="middle" font-size="23" font-weight="700" fill="#24374a">마감 27 step</text>
+<rect x="753.75" y="632.73" width="54.00" height="17.27" fill="#165ba4" stroke="#165ba4" stroke-width="2"><title>Q-learning: 4.67%</title></rect>
+<path d="M780.75,650.00 V593.27 M773.75,650.00 H787.75 M773.75,593.27 H787.75" fill="none" stroke="#165ba4" stroke-width="2.5"/>
+<g fill="#165ba4" stroke="white" stroke-width="1.5"><title>Q-learning: Q-learning: 4.67%</title><circle cx="780.75" cy="632.73" r="8"/></g>
+<text x="780.75" y="687.00" text-anchor="middle" font-size="22" font-weight="700" fill="#165ba4">4.67</text>
+<rect x="841.75" y="565.64" width="54.00" height="84.36" fill="url(#expected_sarsa-fill)" stroke="#a54414" stroke-width="2"><title>Expected SARSA: 22.80%</title></rect>
+<path d="M868.75,650.00 V484.73 M861.75,650.00 H875.75 M861.75,484.73 H875.75" fill="none" stroke="#a54414" stroke-width="2.5"/>
+<g fill="#a54414" stroke="white" stroke-width="1.5"><title>Expected SARSA: Expected SARSA: 22.80%</title><rect x="860.75" y="557.64" width="16" height="16"/></g>
+<text x="868.75" y="687.00" text-anchor="middle" font-size="22" font-weight="700" fill="#a54414">22.80</text>
+<rect x="929.75" y="415.67" width="54.00" height="234.33" fill="url(#dyna_q-fill)" stroke="#08735a" stroke-width="2"><title>Dyna-Q: 63.33%</title></rect>
+<path d="M956.75,463.77 V363.87 M949.75,463.77 H963.75 M949.75,363.87 H963.75" fill="none" stroke="#08735a" stroke-width="2.5"/>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: Dyna-Q: 63.33%</title><path d="M956.75,405.67 L966.75,423.67 L946.75,423.67 Z"/></g>
+<text x="956.75" y="687.00" text-anchor="middle" font-size="22" font-weight="700" fill="#08735a">63.33</text>
+<text x="1176.25" y="741.00" text-anchor="middle" font-size="23" font-weight="700" fill="#24374a">전체 마감 합산</text>
+<rect x="1061.25" y="634.38" width="54.00" height="15.62" fill="#165ba4" stroke="#165ba4" stroke-width="2"><title>Q-learning: 4.22%</title></rect>
+<path d="M1088.25,650.00 V599.84 M1081.25,650.00 H1095.25 M1081.25,599.84 H1095.25" fill="none" stroke="#165ba4" stroke-width="2.5"/>
+<g fill="#165ba4" stroke="white" stroke-width="1.5"><title>Q-learning: Q-learning: 4.22%</title><circle cx="1088.25" cy="634.38" r="8"/></g>
+<text x="1088.25" y="687.00" text-anchor="middle" font-size="22" font-weight="700" fill="#165ba4">4.22</text>
+<rect x="1149.25" y="589.98" width="54.00" height="60.02" fill="url(#expected_sarsa-fill)" stroke="#a54414" stroke-width="2"><title>Expected SARSA: 16.22%</title></rect>
+<path d="M1176.25,638.49 V527.90 M1169.25,638.49 H1183.25 M1169.25,527.90 H1183.25" fill="none" stroke="#a54414" stroke-width="2.5"/>
+<g fill="#a54414" stroke="white" stroke-width="1.5"><title>Expected SARSA: Expected SARSA: 16.22%</title><rect x="1168.25" y="581.98" width="16" height="16"/></g>
+<text x="1176.25" y="687.00" text-anchor="middle" font-size="22" font-weight="700" fill="#a54414">16.22</text>
+<rect x="1237.25" y="501.51" width="54.00" height="148.49" fill="url(#dyna_q-fill)" stroke="#08735a" stroke-width="2"><title>Dyna-Q: 40.13%</title></rect>
+<path d="M1264.25,545.99 V462.53 M1257.25,545.99 H1271.25 M1257.25,462.53 H1271.25" fill="none" stroke="#08735a" stroke-width="2.5"/>
+<g fill="#08735a" stroke="white" stroke-width="1.5"><title>Dyna-Q: Dyna-Q: 40.13%</title><path d="M1264.25,491.51 L1274.25,509.51 L1254.25,509.51 Z"/></g>
+<text x="1264.25" y="687.00" text-anchor="middle" font-size="22" font-weight="700" fill="#08735a">40.13</text>
+<path d="M46.00,781.00 V806.00 M39.00,781.00 H53.00 M39.00,806.00 H53.00" fill="none" stroke="#165ba4" stroke-width="2.5"/>
+<text x="70.00" y="803.00" text-anchor="start" font-size="21" font-weight="400" fill="#24374a">막대·점: 시드 평균 (%) · 수직 범위: 시드 최솟값–최댓값 (신뢰구간 아님) · 0도 점과 수치로 표시</text>
+</svg>
