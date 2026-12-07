@@ -42,7 +42,7 @@ C...D.....
 | [01_research](01_research/background.md) · [02_spec](02_spec/design.md) · [03_plan](03_plan/plan.md) | 연구 질문과 참고문헌, 창고·보상·평가 규칙, 단계별 작업과 완료 기준 |
 | `04_implementation/` | `learning/`은 환경과 학습, `analysis/`는 평가와 집계, `web/`은 경로 재생과 GIF 저장, `tests/`는 회귀 검사 |
 | `05_analysis/` | [마지막 배송 보상 결과](05_analysis/comparison.md). 하위 `per_delivery/`에는 [건당 보상 결과](05_analysis/per_delivery/comparison.md)가 있다. 각 조건의 `model/`에는 최종 Q-table 15개와 SHA-256 해시 목록, `log/`에는 학습·시험 기록이 있다. |
-| `06_report/` | [보고서](06_report/report.md), 5분 발표자료([PPTX](06_report/warehouse-rl-5min.pptx) · [PDF](06_report/warehouse-rl-5min.pdf)), 배송 순서를 표시한 경로 지도, 보상별·알고리즘별 배송 GIF |
+| `06_report/` | 보고서([Markdown](06_report/report.md) · [PDF](06_report/report.pdf)), 5분 발표자료([PPTX](06_report/warehouse-rl-5min.pptx) · [PDF](06_report/warehouse-rl-5min.pdf)), 배송 순서를 표시한 경로 지도, 보상별·알고리즘별 배송 GIF |
 | [07_future_works](07_future_works/next-experiments.md) | 이번 실험만으로 답할 수 없는 질문과 후속 실험 설계 |
 
 ## 그래프와 경로 읽기
