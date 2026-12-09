@@ -31,7 +31,7 @@ C...D.....
 ..........
 ```
 
-`D`는 적재소, `A·B·C`는 배송지, `#`는 선반이다. 세 배송지 모두 D에서 네 칸 거리다. C로 가는 길은 늘 열려 있지만, A와 B 앞에는 혼잡에 따라 통과 확률이 달라지는 게이트가 있다. 한 번에 상자 하나만 실을 수 있으므로 세 번 나가고 두 번 돌아와야 한다. 최단 시간은 **23 step**이다(적재 3회 + 이동 5구간 × 4칸).
+`D`는 적재소, `A·B·C`는 배송지, `#`는 선반이다. 세 배송지 모두 D에서 네 칸 거리다. C로 가는 길은 늘 열려 있다. A와 B 앞에는 게이트가 하나씩 있다. 출발할 때 두 게이트 중 하나를 같은 확률로 뽑는다. 로봇이 지나가려 할 때 뽑힌 쪽이 닫혀 있을 확률은 80%, 다른 쪽은 15%다. 한 번에 상자 하나만 실을 수 있으므로 세 번 나가고 두 번 돌아와야 한다. 최단 시간은 **23 step**이다(적재 3회 + 이동 5구간 × 4칸).
 
 로봇은 D에서 다음에 실을 상자와 배송지까지 갈 길을 직접 고른다. 예를 들어 C와 A에 상자를 내리고 B행 상자는 실은 채 마감을 맞았다면 기록은 `C → A`다. 이때 총보상은 마지막 배송 보상에서 **0**, 건당 보상에서 **2/3**이다. 시험에서는 보상에 관계없이 똑같이 센다. 이 시험에서는 세 건을 다 마치지 못했으니, 세 주문을 모두 배송한 비율은 **0회 / 1회 = 0%**, 세 상자 중 둘을 내렸으니 주문 배송률은 **2건 / 3건 ≈ 66.67%**다.
 
@@ -42,7 +42,7 @@ C...D.....
 | [01_research](01_research/background.md) · [02_spec](02_spec/design.md) · [03_plan](03_plan/plan.md) | 연구 질문과 참고문헌, 창고·보상·평가 규칙, 단계별 작업과 완료 기준 |
 | `04_implementation/` | `learning/`은 환경과 학습, `analysis/`는 평가와 집계, `web/`은 경로 재생과 GIF 저장, `tests/`는 회귀 검사 |
 | `05_analysis/` | [마지막 배송 보상 결과](05_analysis/comparison.md). 하위 `per_delivery/`에는 [건당 보상 결과](05_analysis/per_delivery/comparison.md)가 있다. 각 조건의 `model/`에는 최종 Q-table 15개와 SHA-256 해시 목록, `log/`에는 학습·시험 기록이 있다. |
-| `06_report/` | 보고서([Markdown](06_report/report.md) · [PDF](06_report/report.pdf)), 5분 발표자료([PPTX](06_report/warehouse-rl-5min.pptx) · [PDF](06_report/warehouse-rl-5min.pdf)), 배송 순서를 표시한 경로 지도, 보상별·알고리즘별 배송 GIF |
+| `06_report/` | 보고서([Markdown](06_report/report.md) · [PDF](06_report/report.pdf)), 5분 발표자료([PPTX](06_report/warehouse-rl-5min.pptx) · [PDF](06_report/warehouse-rl-5min.pdf) · [대본](06_report/warehouse-rl-5min-script.md)), [상세 발표](06_report/warehouse-rl-presentation.pptx), 보충 설명([HTML](06_report/warehouse-rl-explained.html) · [PDF](06_report/warehouse-rl-explained.pdf)), 배송 순서를 표시한 경로 지도, 보상별·알고리즘별 배송 GIF |
 | [07_future_works](07_future_works/next-experiments.md) | 이번 실험만으로 답할 수 없는 질문과 후속 실험 설계 |
 
 ## 그래프와 경로 읽기
@@ -62,7 +62,7 @@ C...D.....
 
 같은 **학습 시드 44 · 마감 27 step · 시험 182번**의 [마지막 배송 보상 GIF](06_report/figures/comparison-seed44-h27-ep182-1x.gif)에서는 세 모델 모두 마감에 맞춰 도착하지만, 두 번째 배송지는 서로 다르다. [건당 보상 GIF](06_report/figures/per-delivery-comparison-seed44-h27-ep182-1x.gif)에서는 Expected SARSA만 세 주문을 모두 마친다. 마지막 배송 보상 모델은 [Q-learning](06_report/figures/q_learning-seed44-h27-ep182-1x.gif), [Expected SARSA](06_report/figures/expected_sarsa-seed44-h27-ep182-1x.gif), [Dyna-Q](06_report/figures/dyna_q-seed44-h27-ep182-1x.gif)으로 나눠 볼 수도 있다.
 
-GIF는 출발 장면과 27번의 행동을 한 장면씩 보여 준다(1배속 28프레임, 7.92초). A·B 옆의 선은 벽이 아니라 게이트다. 혼잡한 쪽의 통과 확률은 20%, 반대쪽은 85%다. 통과에 실패하면 로봇의 위치는 그대로지만 행동 횟수는 하나 늘어난다.
+GIF는 출발 장면과 27번의 행동을 한 장면씩 보여 준다(1배속 28프레임, 7.92초). A·B 옆의 선은 벽이 아니라 게이트다. 닫힌 게이트를 만나면 로봇은 제자리에서 한 번의 행동을 쓴다. 매 행동 후 15% 확률로 A와 B의 닫힘 확률이 서로 바뀐다.
 
 다른 시험의 이동 과정도 저장할 수 있다. 경로 화면에서 시드·마감·시험 번호·배속을 고르고 GIF 저장 메뉴를 연다. 세 모델을 나란히 저장하거나 하나만 고를 수 있다. 현재 재생 위치와 관계없이 시작부터 마지막 행동까지 저장한다.
 

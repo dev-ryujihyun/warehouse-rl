@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse RL | 창고 규칙·학습 방법·보상별 시험 결과</title>
+<style>
+:root{color-scheme:light;--ink:#183637;--muted:#475f60;--teal:#076959;--edge:#ccdad5;--tint:#eaf4ee}*{box-sizing:border-box}body{margin:0;background:#edf2ed;color:var(--ink);font:17px/1.66 system-ui,'Noto Sans CJK KR','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:break-word}main,nav{max-width:850px;margin:auto}nav{padding:18px 18px 0;display:flex;gap:14px;flex-wrap:wrap}a{color:#065e54;text-underline-offset:.18em}a:focus-visible{outline:3px solid #e3a43e}section{background:#fff;margin:18px 0;padding:36px 48px 40px;border:1px solid var(--edge);border-radius:12px}.kicker{font-size:.82em;font-weight:750;color:var(--teal);letter-spacing:.065em;border-bottom:2px solid var(--teal);padding-bottom:9px;margin:0 0 17px}h1,h2,h3,p,ul,ol,blockquote,figure,table,dl{margin:0 0 .7em}h1,h2{font-size:1.83em;line-height:1.35;letter-spacing:-.045em}h3{font-size:1.15em;line-height:1.4;margin-top:1.1em}p,li,dd{max-width:65ch}.lead{font-size:1.14em}.side{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}figure{max-width:300px;margin:.3em auto}svg{display:block;width:100%;height:auto}figcaption,.caption,.links{font-size:.87em;color:var(--muted)}.callout{padding:12px 17px;border-left:4px solid var(--teal);background:var(--tint);margin:1em 0}.callout p:last-child,section>:last-child{margin-bottom:0}ol,ul{padding-left:1.4em}li+li{margin-top:.35em}dt{font-weight:750;color:var(--teal);margin:.65em 0 .1em}dd{margin-left:0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.94em}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--edge)}thead{background:var(--tint)}td.num{text-align:right;white-space:nowrap}th[scope=row]{font-weight:650}code{background:#f1f4f1;padding:.06em .25em}small{font-size:.88em}.links{margin-top:1em}strong{font-weight:750}
+.terms{margin:.45em 0 1em}.terms>div{display:grid;grid-template-columns:minmax(10em,30%) 1fr;gap:1em;padding:.48em 0;border-bottom:1px solid var(--edge);break-inside:avoid}.terms dt,.terms dd{margin:0}.terms dt{font-weight:650}.terms dd{color:var(--ink)}@media(max-width:650px){.terms>div{grid-template-columns:1fr;gap:.1em}}
+@media(max-width:650px){section{padding:23px 15px;margin:12px 7px}.side{grid-template-columns:1fr;gap:4px}.side figure{width:75%}body{font-size:16px}th,td{padding:6px 3px}h1,h2{font-size:1.55em}}
+@media screen and (max-width:650px){#read td.num{white-space:normal}}
+@page{size:A4;margin:16mm 17mm}@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:11.8pt;line-height:1.62}main{max-width:none}nav,.links{display:none}section{margin:0;border:0;border-radius:0;padding:0;break-after:page}section:last-child{break-after:auto}h1,h2{font-size:22pt}h3{margin-top:1em}table,figure,.callout{break-inside:avoid}.side{grid-template-columns:1fr 1fr;gap:6mm}.side figure{width:100%;max-width:59mm}a{color:inherit;text-decoration:none}}
+@media print{#terms .terms>div{padding:.22em 0}#terms h3{margin-top:.65em}}
+.map-key{margin-top:.55em;padding:.55em .65em;background:#f4f7f6;border:1px solid #c1d0cb;border-radius:6px;color:#203a37;line-height:1.45}.map-key b{display:block;margin:0 0 .3em}.map-key ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto auto;gap:.3em .8em}.map-key li{margin:0;display:flex;align-items:center;gap:.3em;white-space:nowrap}.map-key svg{width:1.45em;height:1.45em;flex:none}.map-key li:last-child{grid-column:1/-1}
+</style>
+</head><body>
+<nav aria-label="목차"><a href="#game">창고 규칙</a><a href="#learn">세 알고리즘</a><a href="#route">배송 기록</a><a href="#read">결과 읽기</a><a href="#terms">용어표</a><a href="warehouse-rl-explained.pdf">PDF</a><a href="report.md">연구 보고서</a></nav>
+<main>
+<section id="game"><p class="kicker">01 / 05　·　창고 규칙</p>
+<h1>창고 배송 규칙과 두 보상 조건</h1>
+<p class="lead">10×10 창고에서 로봇은 세 주문을 배송하며, 한 번에 상자 하나만 실을 수 있습니다. 예를 들어 마감까지 두 상자만 배송하면 <strong>마지막 배송 보상</strong>에서는 0점을 받습니다. 여기서 ‘마지막’은 세 번째 상자를 뜻합니다. 그 상자를 내려야 1점을 받습니다. <strong>건당 보상</strong>에서는 한 상자마다 ⅓점씩 받으므로 두 건을 배송하면 ⅔점을 받습니다. 두 조건으로 학습한 모델을 같은 시험에서 비교합니다.</p>
+<div class="side"><figure><svg viewBox="-3 -3 206 206" role="img" aria-labelledby="map-title map-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="map-title">10×10 창고와 첫 배송 경로</title><desc id="map-desc">적재소 D에서 C까지 왼쪽으로 네 칸 이동한다. A 오른쪽과 B 왼쪽의 갈색 막대는 게이트의 위치다. 두 게이트 모두 같은 기호로 위치를 표시한다.</desc>
+<defs>
+<pattern id="cell" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#a1b6ae" stroke-width="1.3"/></pattern>
+<pattern id="shelf" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#405452"/><path d="M-1 1l2-2M0 6l6-6m-1 7 2-2" stroke="#778c86" stroke-width="1.2"/></pattern>
+<g id="depot"><rect width="20" height="20" fill="#c1e2cf"/><text x="10" y="15" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#17392b">D</text></g>
+<g id="station"><circle cx="10" cy="10" r="9.5" fill="#f6d7a2" stroke="#745222" stroke-width="1"/></g>
+<g id="gate"><path d="M0 0v15" stroke="#783b15" stroke-width="3"/><path d="M-2.5 -1h5v4h-5z M-2.5 12h5v4h-5z" fill="#783b15"/></g>
+<path id="arrow" d="M0 0h-15m0 0 5-4m-5 4 5 4" fill="none" stroke="#086655" stroke-width="2.4"/>
+</defs>
+<rect width="200" height="200" fill="#f6f8f4" stroke="#809a90"/>
+<path fill="url(#shelf)" d="M20 20h80v20H20z M120 20h60v20h-60z M120 40h20v20h-20z M40 60h20v20H40z M80 60h20v20H80z M120 60h20v20h-20z M160 60h20v20h-20z M20 100h40v20H20z M80 100h20v20H80z M120 100h20v20h-20z M160 100h20v20h-20z M60 120h20v20H60z M20 140h60v20H20z M100 140h60v20h-60z M80 160h20v20H80z M140 160h40v20h-40z"/>
+<rect width="200" height="200" fill="url(#cell)"/>
+<use href="#depot" x="80" y="80"/><use href="#station" x="40" y="40"/><use href="#station" x="120" y="120"/><use href="#station" x="0" y="80"/>
+<g font-family="sans-serif" font-size="13" font-weight="bold" fill="#33271b" text-anchor="middle"><text x="50" y="55">A</text><text x="130" y="135">B</text><text x="10" y="95">C</text></g>
+<use href="#gate" x="60" y="42"/><use href="#gate" x="120" y="122"/>
+<path d="M79 90H37" stroke="#086655" stroke-width="2.4"/><use href="#arrow" x="37" y="90"/></svg>
+<figcaption class="map-key"><b>지도 범례</b><ul>
+<li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#depot"/></svg>적재소</li>
+<li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#station"/><text x="10" y="15" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="14">A</text></svg>배송지 A·B·C</li>
+<li><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" fill="url(#shelf)"/></svg>선반</li>
+<li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#gate" x="10" y="3"/></svg>게이트 위치</li>
+<li><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#arrow" x="18" y="10"/></svg>첫 배송 방향: D → C</li>
+</ul></figcaption></figure>
+<div><h3>D → C 최단 배송: 적재 1회와 이동 4회</h3>
+<p>지도의 D가 출발점입니다. 여기서 C행 상자를 싣는 게 첫 번째 행동입니다. 화살표를 따라 왼쪽으로 네 칸 가면 C입니다. 그 칸에 들어서는 순간 상자를 내리므로, 내리는 데 시간을 따로 쓰지 않습니다.</p>
+<p>여기까지가 한 건입니다. 두 번째 상자는 C에 없으니 빈 차로 D에 돌아와야 합니다. 마지막 상자까지 내려놓았다면 D로 돌아갈 필요는 없습니다.</p></div></div>
+<h3>최소 완료 시간 23 step과 시험 마감</h3>
+<p>행동 한 번을 <b>1 step</b>으로 셉니다. D에서 어느 배송지든 가장 짧은 길은 네 칸입니다. 세 번 나가고 두 번 돌아오니 이동만 20번입니다. 상자 세 개를 싣는 행동까지 더하면 <b>세 건을 마치는 데 최소 23 step</b>이 듭니다. 이렇게 한 번 출발해 배송을 마치거나 시간이 다 될 때까지를 <b>에피소드(episode)</b>라고 합니다.</p>
+<p>시험의 마감은 23·25·27 step입니다. 23이면 여유가 없고 27이면 네 번의 여유가 있습니다. A와 B 옆의 막대는 <b>게이트의 위치</b>입니다. 출발할 때 A와 B 중 한쪽을 같은 확률로 뽑습니다. 지나가려 할 때 뽑힌 쪽이 닫혀 있을 확률은 80%, 다른 쪽은 15%입니다. 매 행동 후 15% 확률로 두 값이 서로 바뀝니다. 막히면 제자리에서 1 step이 지나고, 처음부터 돌아가면 두 칸을 더 갑니다. C로 가는 직선 통로에는 게이트가 없습니다.</p>
+</section>
+<section id="learn"><p class="kicker">02 / 05　·　학습 방법</p>
+<h2>Q-learning·Expected SARSA·Dyna-Q의 학습 방법</h2>
+<p>정답 경로를 미리 알려 주지는 않습니다. 로봇은 배송을 거듭하면서 어떤 선택이 보상으로 이어지는지 배웁니다. 이것이 이 실험에서 쓰는 <b>강화학습(reinforcement learning, RL)</b>입니다. 남은 시간이나 어느 게이트가 닫혀 있을 확률이 높은지처럼 선택의 근거가 되는 정보를 <b>상태(state)</b>, 그때 고르는 것을 <b>행동(action)</b>이라고 합니다.</p>
+<p>로봇은 현재 상태에서 각 행동을 선택했을 때 얻을 누적 보상의 추정값을 <b>Q표(Q-table)</b>에 저장합니다. 이 값이 <b>행동 가치(Q-value)</b>입니다. 보상은 이번 행동으로 받은 점수이고, Q값은 이후에 받을 보상까지 포함한 추정값입니다.</p>
+<h3>다음 행동의 가치 계산과 계획 갱신</h3>
+<p>다음은 D로 돌아온 행동의 Q값을 갱신하는 <b>계산 예시</b>이며 실제 배송 기록은 아닙니다. 다음 선택지는 A와 B뿐이고, 현재 Q값은 각각 0.8과 0.2라고 가정합니다. 학습 중 선택 확률은 A 75%, B 25%로 가정합니다.</p>
+<dl>
+<dt>Q-learning: 다음 상태의 최대 Q값</dt><dd>A의 값 <b>0.8</b>을 씁니다. 실제 다음 행동으로 B를 선택하더라도 갱신에는 다음 상태의 최대 Q값을 사용합니다.</dd>
+<dt>Expected SARSA: 선택 확률에 따른 Q값의 평균</dt><dd>A와 B의 값을 선택 확률로 가중 평균하면 <b>0.75 × 0.8 + 0.25 × 0.2 = 0.65</b>입니다. 두 방법 모두 방금 받은 학습 보상에 다음 선택의 가치를 더해 목표값을 구하고, 현재 Q값을 목표값과의 차이의 15%만큼 갱신합니다. 0.8과 0.65를 그대로 덮어쓰지는 않습니다.</dd>
+<dt>Dyna-Q: 실제 경험 갱신 1회와 계획 갱신 5회</dt><dd>실제 행동 뒤 Q-learning처럼 갱신합니다. 이어 관측한 상태·행동 쌍을 뽑고, 그 쌍의 결과를 관측 빈도에 비례해 뽑아 다시 갱신합니다. 이 <b>계획 갱신(planning update)</b> 5회에는 추가 환경 행동이 없으므로 남은 step 수가 줄지 않습니다.</dd>
+</dl>
+<p><b>학습과 시험의 구분.</b> 학습할 때는 두 조건 모두 적재·배송에 따른 진행도 변화로 보상을 조정합니다(reward shaping). 출발과 종료의 진행도는 0이어서 에피소드의 총보상은 그대로입니다. 시험에서는 탐색하거나 Q표를 갱신하지 않고, 가능한 행동 중 Q값이 가장 높은 것을 고릅니다. 이렇게 상태마다 행동을 고르는 규칙이 <b>정책(policy)</b>입니다.</p>
+</section>
+<section id="route"><p class="kicker">03 / 05　·　배송 기록</p>
+<h2>동일 시험의 알고리즘별 이동 거리와 완료 시간</h2>
+<p>학습 시드 44, 마감 27 step, 시험 182번에서 <b>마지막 배송 보상</b> 모델은 모두 C에 먼저 배송했습니다. 다음은 Dyna-Q의 행동별 기록입니다.</p>
+<ol>
+<li><b>1~5번째 행동:</b> D에서 C행 상자를 싣고 왼쪽으로 네 칸 갑니다. 5번째에 C에 첫 상자를 내립니다.</li>
+<li><b>6~13번째 행동:</b> 빈 차로 D에 돌아옵니다. 10번째에 A행 상자를 싣고, 13번째에는 A 바로 오른쪽 칸에 섭니다.</li>
+<li><b>14~18번째 행동:</b> 이제 한 칸만 더 가면 A입니다. 그런데 네 번 연속 게이트에 막힙니다. 다섯 번째 시도에야 통과해서 18번째에 두 번째 상자를 내립니다.</li>
+<li><b>19~27번째 행동:</b> D로 돌아와 23번째에 B행 상자를 싣습니다. B에 세 번째 상자를 내려놓자마자 시험이 끝납니다.</li>
+</ol>
+<table><caption>마지막 배송 보상 · 같은 시험에서 세 모델이 이동한 거리와 걸린 시간</caption><thead><tr><th scope="col">알고리즘</th><th scope="col">배송 순서</th><th scope="col">거리 (칸)</th><th scope="col">제자리에서 한 행동</th><th scope="col">완료 (step)</th></tr></thead><tbody>
+<tr><th scope="row">Q-learning</th><td>C → A → B</td><td class="num">24</td><td>적재 3회</td><td class="num">27</td></tr>
+<tr><th scope="row">Expected SARSA</th><td>C → B → A</td><td class="num">24</td><td>적재 3회</td><td class="num">27</td></tr>
+<tr><th scope="row">Dyna-Q</th><td>C → A → B</td><td class="num">20</td><td>적재 3회, 게이트 실패 4회</td><td class="num">27</td></tr></tbody></table>
+<p>Q-learning과 Dyna-Q는 같은 순서로 배송했습니다. 이동 거리는 각각 24칸과 20칸이고, 완료 시간은 모두 27 step입니다. Dyna-Q는 게이트 통과 실패 4회에 4 step을 추가로 사용했습니다.</p>
+<p><b>건당 보상</b> 모델의 같은 시험에서 Q-learning은 C → B, Expected SARSA는 C → B → A, Dyna-Q는 B → C까지 배송했습니다. 게이트 판정에 같은 난수를 써도, 모델이 다른 길로 가면 다른 게이트를 만납니다. 모델의 성능은 이 단일 사례가 아니라 다음 쪽의 전체 시험 결과로 비교합니다.</p>
+<p class="callout"><b>지도와 재생 화면 읽기.</b> 발표 지도에서 노란 1·2·3은 <b>상자를 내린 순서</b>, 큰 도형은 <b>마지막에 멈춘 칸</b>입니다. 게이트에 막힌 네 번은 지도에 이동선으로 남지 않습니다. 재생 화면에서 학습 시드 44, 마감 27, 시험 182번을 고른 뒤 13 step부터 ‘다음 step’을 눌러 보세요.</p>
+<p class="links">마지막 배송 보상: <a href="figures/routes-seed44-h27-ep182.png">발표 지도</a> · <a href="../05_analysis/delivery_routes.html">한 행동씩 재생</a> · <a href="figures/comparison-seed44-h27-ep182-1x.gif">GIF</a><br>건당 보상: <a href="../05_analysis/per_delivery/delivery_routes.html">한 행동씩 재생</a> · <a href="figures/per-delivery-comparison-seed44-h27-ep182-1x.gif">GIF</a></p>
+</section>
+<section id="read"><p class="kicker">04 / 05　·　결과 읽기</p>
+<h2>보상별 최종 시험 결과: 세 주문을 모두 배송한 비율과 주문 배송률</h2>
+<p><b>지표 계산 예시:</b> 두 시험에서 각각 세 건과 두 건을 배송했다고 가정합니다. <b>세 주문을 모두 배송한 비율</b>은 전체 두 시험 중 세 건을 완료한 한 시험의 비율이므로 <b>50%</b>입니다. <b>주문 배송률</b>은 접수한 여섯 건 중 배송한 다섯 건의 비율이므로 <b>약 83.33%</b>입니다.</p>
+<table><caption>최종 시험 성적 · 각 칸의 왼쪽은 마지막 배송 보상, 오른쪽은 건당 보상</caption><thead><tr><th scope="col">알고리즘</th><th scope="col">세 주문을 모두 배송한 비율</th><th scope="col">주문 배송률</th></tr></thead><tbody>
+<tr><th scope="row">Q-learning</th><td class="num">1.78% → 4.22%</td><td class="num">36.31% → 68.07%</td></tr>
+<tr><th scope="row">Expected SARSA</th><td class="num">31.22% → 16.22%</td><td class="num">62.60% → 65.71%</td></tr>
+<tr><th scope="row">Dyna-Q</th><td class="num">47.16% → 40.13%</td><td class="num">70.73% → 79.39%</td></tr></tbody></table>
+<h3>Dyna-Q의 보상별 완료 시험 수와 배송 주문 수</h3>
+<p>Dyna-Q의 오른쪽 열을 보세요. 건당 보상으로 배운 모델이 주문을 <b>1,169건 더</b> 배송했습니다(70.73% → 79.39%). 그런데 왼쪽 열로 가면 세 건을 모두 마친 시험은 <b>316회 줄었습니다</b>(47.16% → 40.13%). 시험에서 세는 방식은 어느 모델이나 같습니다. 두 건에서 끝났을 때 0점으로 배웠는지, ⅔점으로 배웠는지가 다릅니다.</p>
+<p>Q-learning은 다른 예입니다. 마지막 배송 보상에서는 3,870회가 한 건에서 끝났습니다. 건당 보상에서는 4,310회가 두 건, 나머지 190회가 세 건이었습니다. 두 번째 상자까지는 훨씬 자주 갔지만, 세 번째 상자까지 간 비율은 여전히 4%대였습니다.</p>
+<h3>학습 시드·실제 행동 예산·최종 시험 규모</h3>
+<p>알고리즘 하나를 보상별로 다섯 번씩 학습시켰습니다. 같은 실험을 되풀이할 수 있도록 난수의 시작값인 <b>학습 시드(seed)</b> 다섯 개를 맞췄습니다. 모델 30개가 각각 창고에서 300만 번 행동한 뒤 똑같은 시나리오 900개로 시험을 봤습니다. 따라서 표의 각 비율은 <b>시험 4,500회, 주문 13,500건</b>에서 나온 값입니다.</p>
+<p class="caption"><b>다시 확인하려면:</b> 학습 중 평가(validation)는 중간 성적, 최종 시험(test)은 학습이 끝난 모델의 성적입니다. <code>warehouse-rl/</code>에서 <code>python3 run.py verify</code>를 실행하면 학습을 다시 하지 않고 제출 모델로 최종 시험을 치러 저장된 기록과 맞춰 봅니다.</p>
+<p class="links"><a href="../05_analysis/figures/reward_comparison.svg">두 보상의 최종 성적</a> · <a href="../05_analysis/figures/reward_learning.svg">학습 중 세 주문을 모두 배송한 비율</a> · <a href="../05_analysis/reward_comparison.csv">마감별 시험·주문 건수</a> · <a href="warehouse-rl-5min.pptx">5분 발표</a> · <a href="warehouse-rl-5min-script.md">발표 원고</a> · <a href="warehouse-rl-presentation.pptx">상세 발표</a></p>
+</section>
+<section id="terms"><p class="kicker">05 / 05　·　용어표</p>
+<h2>창고·학습·평가 용어 정의</h2>
+<h3>환경과 행동 단위</h3>
+<dl class="terms">
+<div><dt>에이전트 / 환경<br><span lang="en">agent / environment</span></dt><dd>로봇이 에이전트이고, 창고 시뮬레이터가 환경입니다. 게이트로 갈지는 로봇이 고르고, 통과했는지는 환경이 판정합니다.</dd></div>
+<div><dt>상태 / 행동<br><span lang="en">state / action</span></dt><dd>남은 시간, 현재 위치, 배송한 주문, 실은 상자, 닫혀 있을 확률이 80%인 게이트를 함께 적은 것이 상태입니다. 행동은 그때의 선택입니다. 상자를 싣는 것도 행동입니다.</dd></div>
+<div><dt>step / 에피소드<br><span lang="en">episode</span></dt><dd>step은 행동 한 번, 에피소드는 출발해서 세 주문을 모두 배송하거나 마감에 도달할 때까지의 과정입니다. 화면의 ‘13 step’은 해당 에피소드에서 행동을 13번 했다는 뜻입니다.</dd></div>
+</dl>
+<h3>학습과 정책</h3>
+<dl class="terms">
+<div><dt>보상 / 행동 가치<br><span lang="en">reward / Q-value</span></dt><dd>보상은 이번 행동으로 받은 점수입니다. Q값은 지금 이 행동을 고르면 앞으로 받을 보상까지 합쳐 얼마나 될지 예상한 값입니다.</dd></div>
+<div><dt>정책 / 탐색<br><span lang="en">policy / exploration</span></dt><dd>정책은 상태에 따라 행동을 고르는 규칙입니다. 학습 중에 더 나은 선택이 있는지 알아보려고 다른 행동도 해 보는 것이 탐색입니다.</dd></div>
+<div><dt>실제 행동 / 계획 갱신<br><span lang="en">environment step / planning update</span></dt><dd><code>real_steps</code>는 창고에서 직접 한 행동 횟수입니다. <code>planning_updates</code>는 Dyna-Q가 전에 겪은 일로 Q표를 더 고친 횟수입니다.</dd></div>
+</dl>
+<h3>평가 조건과 지표</h3>
+<dl class="terms">
+<div><dt>학습 시드 / 마감<br><span lang="en">seed / horizon</span></dt><dd><code>train_seed</code>는 학습에 쓰는 난수의 시작값입니다. <code>horizon</code>이 25라면 한 에피소드의 최대 행동 횟수는 25번입니다.</dd></div>
+<div><dt>평가 / 시험 / 검증<br><span lang="en">validation / test / verify</span></dt><dd>학습 도중에는 평가, 학습을 마치면 최종 시험을 봅니다. 둘은 다른 시나리오를 씁니다. 제출 검증은 같은 모델로 최종 시험 기록이 다시 나오는지 확인하는 일입니다.</dd></div>
+<div><dt>세 주문을 모두 배송한 비율 / 주문 배송률<br><span lang="en">success rate / order fulfillment rate</span></dt><dd>첫 번째 지표는 전체 시험 중 마감까지 상자 세 개를 다 내린 시험이 몇 번인지 셉니다. 두 번째는 받은 주문 중 몇 건을 배송했는지 셉니다.</dd></div>
+<div><dt>완료 시간<br><span lang="en">completion time</span></dt><dd>출발부터 세 번째 상자를 내릴 때까지 쓴 step 수입니다. 두 건에서 마감됐다면 완료 시간은 0이 아니라 빈칸입니다.</dd></div>
+</dl>
+</section></main></body></html>
